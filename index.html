@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caça-Palavras</title>
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --text: #111111;
+      --muted: #555555;
+      --border: #222222;
+      --accent: #1d4ed8;
+      --preview: #dbeafe;
+      --found: #bbf7d0;
+      --key: #fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid #d4d4d4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .controls label {
+      font-size: 14px;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .controls input[type="text"],
+    .controls input[type="number"],
+    .controls textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #bdbdbd;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .controls textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .row .field-small {
+      width: 130px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: normal;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      padding: 9px 14px;
+      border: 1px solid var(--text);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--text);
+      color: var(--surface);
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .warning {
+      color: #b91c1c;
+      font-size: 13px;
+      margin: 0;
+      min-height: 18px;
+    }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid #d4d4d4;
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .sheet-title {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .grid-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    table.grid {
+      border-collapse: collapse;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      border: 2px solid var(--border);
+    }
+
+    table.grid td.cell {
+      width: 34px;
+      height: 34px;
+      text-align: center;
+      vertical-align: middle;
+      border: 1px solid #b5b5b5;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    table.grid td.cell.preview {
+      background: var(--preview);
+    }
+
+    table.grid td.cell.found {
+      background: var(--found);
+    }
+
+    table.grid td.cell.key {
+      background: var(--key);
+    }
+
+    table.grid td.cell.found.key {
+      background: #86efac;
+    }
+
+    .word-bank-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .word-bank {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px 16px;
+      font-size: 15px;
+    }
+
+    .word-bank li.found {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .status {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .controls,
+      .status {
+        display: none !important;
+      }
+
+      .sheet {
+        border: none;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      table.grid {
+        border-color: #000000;
+      }
+
+      table.grid td.cell {
+        width: 11mm;
+        height: 11mm;
+        border-color: #666666;
+        color: #000000;
+        font-size: 13pt;
+      }
+
+      table.grid td.cell.key {
+        background: #e5e5e5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table.grid td.cell.found,
+      table.grid td.cell.preview {
+        background: transparent;
+      }
+
+      .word-bank li.found {
+        text-decoration: none;
+        color: #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="controls" aria-label="Configurações do caça-palavras">
+      <div>
+        <label for="titleInput">Título</label>
+        <input id="titleInput" type="text" value="Caça-Palavras">
+      </div>
+
+      <div>
+        <label for="wordsInput">Palavras (separe por vírgula ou quebra de linha)</label>
+        <textarea id="wordsInput">BRASIL, PRAIA, VERAO, LIVRO, MUSICA, ESCOLA, JARDIM, CAFE, ESTRELA, VENTO, NATUREZA, SOL</textarea>
+      </div>
+
+      <div class="row">
+        <div class="field-small">
+          <label for="sizeInput">Tamanho da grade</label>
+          <input id="sizeInput" type="number" min="8" max="20" value="12">
+        </div>
+
+        <div class="checkbox-group">
+          <label>
+            <input id="diagInput" type="checkbox" checked>
+            Permitir diagonais
+          </label>
+          <label>
+            <input id="revInput" type="checkbox" checked>
+            Permitir palavras invertidas
+          </label>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="generateBtn" class="primary" type="button">Gerar novo caça-palavras</button>
+        <button id="toggleKeyBtn" type="button">Mostrar gabarito</button>
+        <button id="printBtn" type="button">Imprimir / Salvar PDF</button>
+      </div>
+
+      <p id="warningMsg" class="warning" role="alert"></p>
+    </section>
+
+    <section class="sheet">
+      <h1 id="sheetTitle" class="sheet-title">Caça-Palavras</h1>
+
+      <div class="grid-wrap">
+        <table id="grid" class="grid" aria-label="Grade do caça-palavras"></table>
+      </div>
+
+      <h2 class="word-bank-title">Palavras para encontrar</h2>
+      <ul id="wordBank" class="word-bank"></ul>
+
+      <p id="statusMsg" class="status"></p>
+    </section>
+  </main>
+
+  <script>
+    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    const state = {
+      size: 12,
+      grid: [],
+      cellEls: [],
+      placed: [],
+      foundWords: new Set(),
+      foundCells: new Set(),
+      keyCells: new Set(),
+      showKey: false,
+      dragging: false,
+      startCell: null,
+      previewCells: []
+    };
+
+    const titleInput = document.getElementById("titleInput");
+    const wordsInput = document.getElementById("wordsInput");
+    const sizeInput = document.getElementById("sizeInput");
+    const diagInput = document.getElementById("diagInput");
+    const revInput = document.getElementById("revInput");
+    const generateBtn = document.getElementById("generateBtn");
+    const toggleKeyBtn = document.getElementById("toggleKeyBtn");
+    const printBtn = document.getElementById("printBtn");
+    const warningMsg = document.getElementById("warningMsg");
+    const sheetTitle = document.getElementById("sheetTitle");
+    const gridEl = document.getElementById("grid");
+    const wordBankEl = document.getElementById("wordBank");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function normalizeWord(text) {
+      return text
+        .trim()
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Z]/g, "");
+    }
+
+    function parseWords(raw) {
+      const seen = new Set();
+      const result = [];
+      for (const part of raw.split(/[\n,;]+/)) {
+        const display = part.trim().toUpperCase();
+        const norm = normalizeWord(part);
+        if (norm.length >= 2 && !seen.has(norm)) {
+          seen.add(norm);
+          result.push({ display, norm });
+        }
+      }
+      return result;
+    }
+
+    function getDirections(allowDiag, allowRev) {
+      const dirs = [[0, 1], [1, 0]];
+      if (allowDiag) dirs.push([1, 1], [1, -1]);
+      if (allowRev) {
+        dirs.push([0, -1], [-1, 0]);
+        if (allowDiag) dirs.push([-1, -1], [-1, 1]);
+      }
+      return dirs;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function cellKey(r, c) {
+      return `${r},${c}`;
+    }
+
+    function generatePuzzle() {
+      const size = Math.min(20, Math.max(8, parseInt(sizeInput.value, 10) || 12));
+      sizeInput.value = size;
+      state.size = size;
+      state.grid = Array.from({ length: size }, () => Array(size).fill(""));
+      state.placed = [];
+      state.foundWords = new Set();
+      state.foundCells = new Set();
+      state.keyCells = new Set();
+      state.dragging = false;
+      state.startCell = null;
+      state.previewCells = [];
+
+      const words = parseWords(wordsInput.value).sort((a, b) => b.norm.length - a.norm.length);
+      const directions = getDirections(diagInput.checked, revInput.checked);
+      const unplaced = [];
+
+      for (const wordObj of words) {
+        const len = wordObj.norm.length;
+        if (len > size) {
+          unplaced.push(wordObj.display);
+          continue;
+        }
+
+        let placed = false;
+        for (let attempt = 0; attempt < 300; attempt++) {
+          const [dr, dc] = directions[randInt(0, directions.length - 1)];
+          const minR = dr < 0 ? len - 1 : 0;
+          const maxR = dr > 0 ? size - len : size - 1;
+          const minC = dc < 0 ? len - 1 : 0;
+          const maxC = dc > 0 ? size - len : size - 1;
+
+          if (minR > maxR || minC > maxC) continue;
+
+          const startR = randInt(minR, maxR);
+          const startC = randInt(minC, maxC);
+          let fits = true;
+
+          for (let i = 0; i < len; i++) {
+            const r = startR + dr * i;
+            const c = startC + dc * i;
+            const existing = state.grid[r][c];
+            if (existing !== "" && existing !== wordObj.norm[i]) {
+              fits = false;
+              break;
+            }
+          }
+
+          if (fits) {
+            const cells = [];
+            for (let i = 0; i < len; i++) {
+              const r = startR + dr * i;
+              const c = startC + dc * i;
+              state.grid[r][c] = wordObj.norm[i];
+              const k = cellKey(r, c);
+              cells.push(k);
+              state.keyCells.add(k);
+            }
+            state.placed.push({ ...wordObj, cells });
+            placed = true;
+            break;
+          }
+        }
+
+        if (!placed) unplaced.push(wordObj.display);
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (state.grid[r][c] === "") {
+            state.grid[r][c] = ALPHABET[randInt(0, ALPHABET.length - 1)];
+          }
+        }
+      }
+
+      warningMsg.textContent = unplaced.length
+        ? `Não couberam na grade (aumente o tamanho ou tente gerar novamente): ${unplaced.join(", ")}`
+        : "";
+
+      sheetTitle.textContent = titleInput.value.trim() || "Caça-Palavras";
+      renderGrid();
+      renderWordBank();
+      updateStatus();
+    }
+
+    function renderGrid() {
+      gridEl.innerHTML = "";
+      state.cellEls = [];
+
+      for (let r = 0; r < state.size; r++) {
+        const tr = document.createElement("tr");
+        const rowEls = [];
+        for (let c = 0; c < state.size; c++) {
+          const td = document.createElement("td");
+          td.className = "cell";
+          td.textContent = state.grid[r][c];
+          td.dataset.r = r;
+          td.dataset.c = c;
+          tr.appendChild(td);
+          rowEls.push(td);
+        }
+        gridEl.appendChild(tr);
+        state.cellEls.push(rowEls);
+      }
+
+      refreshCellStyles();
+    }
+
+    function renderWordBank() {
+      wordBankEl.innerHTML = "";
+      const sorted = [...state.placed].sort((a, b) => a.display.localeCompare(b.display, "pt-BR"));
+      for (const item of sorted) {
+        const li = document.createElement("li");
+        li.textContent = item.display;
+        if (state.foundWords.has(item.norm)) {
+          li.classList.add("found");
+        }
+        wordBankEl.appendChild(li);
+      }
+    }
+
+    function refreshCellStyles() {
+      const previewSet = new Set(state.previewCells.map(([r, c]) => cellKey(r, c)));
+      for (let r = 0; r < state.size; r++) {
+        for (let c = 0; c < state.size; c++) {
+          const td = state.cellEls[r][c];
+          const k = cellKey(r, c);
+          td.classList.toggle("preview", previewSet.has(k));
+          td.classList.toggle("found", state.foundCells.has(k));
+          td.classList.toggle("key", state.showKey && state.keyCells.has(k));
+        }
+      }
+    }
+
+    function updateStatus() {
+      const total = state.placed.length;
+      const done = state.foundWords.size;
+      if (total === 0) {
+        statusMsg.textContent = "Adicione palavras acima e clique em Gerar.";
+      } else if (done === total) {
+        statusMsg.textContent = `Parabéns! Você encontrou todas as ${total} palavras.`;
+      } else {
+        statusMsg.textContent = `Encontradas: ${done} de ${total} (arraste o mouse ou o dedo para marcar).`;
+      }
+    }
+
+    function getLineCells(r1, c1, r2, c2) {
+      const dr = r2 - r1;
+      const dc = c2 - c1;
+      if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return [];
+      const steps = Math.max(Math.abs(dr), Math.abs(dc));
+      const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
+      const stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+      const cells = [];
+      for (let i = 0; i <= steps; i++) {
+        cells.push([r1 + stepR * i, c1 + stepC * i]);
+      }
+      return cells;
+    }
+
+    function getCellFromPoint(clientX, clientY) {
+      const el = document.elementFromPoint(clientX, clientY);
+      if (!el || !el.classList || !el.classList.contains("cell")) return null;
+      return [parseInt(el.dataset.r, 10), parseInt(el.dataset.c, 10)];
+    }
+
+    function checkSelection(cells) {
+      if (cells.length < 2) return;
+      const forward = cells.map(([r, c]) => state.grid[r][c]).join("");
+      const backward = [...forward].reverse().join("");
+
+      const match = state.placed.find(
+        (item) => !state.foundWords.has(item.norm) && (item.norm === forward || item.norm === backward)
+      );
+
+      if (match) {
+        state.foundWords.add(match.norm);
+        for (const [r, c] of cells) {
+          state.foundCells.add(cellKey(r, c));
+        }
+        renderWordBank();
+        updateStatus();
+      }
+    }
+
+    gridEl.addEventListener("pointerdown", (e) => {
+      const pos = getCellFromPoint(e.clientX, e.clientY);
+      if (!pos) return;
+      e.preventDefault();
+      state.dragging = true;
+      state.startCell = pos;
+      state.previewCells = [pos];
+      refreshCellStyles();
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!state.dragging || !state.startCell) return;
+      const pos = getCellFromPoint(e.clientX, e.clientY);
+      if (!pos) return;
+      const line = getLineCells(state.startCell[0], state.startCell[1], pos[0], pos[1]);
+      if (line.length > 0) {
+        state.previewCells = line;
+        refreshCellStyles();
+      }
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!state.dragging) return;
+      checkSelection(state.previewCells);
+      state.dragging = false;
+      state.startCell = null;
+      state.previewCells = [];
+      refreshCellStyles();
+    });
+
+    titleInput.addEventListener("input", () => {
+      sheetTitle.textContent = titleInput.value.trim() || "Caça-Palavras";
+    });
+
+    generateBtn.addEventListener("click", generatePuzzle);
+
+    toggleKeyBtn.addEventListener("click", () => {
+      state.showKey = !state.showKey;
+      toggleKeyBtn.textContent = state.showKey ? "Ocultar gabarito" : "Mostrar gabarito";
+      refreshCellStyles();
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    generatePuzzle();
+  </script>
+</body>
+</html>

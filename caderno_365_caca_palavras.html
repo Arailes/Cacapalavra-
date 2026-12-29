@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365 Caça-Palavras — Caderno Frente e Verso (7 a 60+ anos)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #162032;
+    --ink-soft: #475569;
+    --muted: #64748B;
+    --paper: #FFFFFF;
+    --desk: #E8EEF5;
+    --border: #CBD5E1;
+    --lvl-0: #16A34A; --lvl-0-bg: #DCFCE7;
+    --lvl-1: #0284C7; --lvl-1-bg: #E0F2FE;
+    --lvl-2: #D97706; --lvl-2-bg: #FEF3C7;
+    --lvl-3: #DC2626; --lvl-3-bg: #FEE2E2;
+    --lvl-4: #7C3AED; --lvl-4-bg: #EDE9FE;
+    --font-display: 'Fredoka', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+    --font-body: 'Nunito', 'Segoe UI', 'Trebuchet MS', Arial, sans-serif;
+    --font-grid: 'Nunito', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+
+  /* ================= BARRA DE CONTROLE (SÓ TELA) ================= */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+    color: #F8FAFC;
+    padding: 12px 18px;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.28);
+    border-bottom: 4px solid #F59E0B;
+  }
+  .tb-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    justify-content: space-between;
+  }
+  .tb-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tb-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #F59E0B, #EF4444, #8B5CF6);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: #FFF;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  }
+  .tb-brand h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.1;
+    letter-spacing: 0.2px;
+  }
+  .tb-brand p {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: #CBD5E1;
+  }
+  .tb-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .tb-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.09);
+    padding: 4px 8px;
+    border-radius: 9px;
+    font-size: 12px;
+  }
+  .tb-group label {
+    color: #E2E8F0;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tb-group input[type="number"],
+  .tb-group select {
+    background: #F8FAFC;
+    color: #0F172A;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    outline: none;
+  }
+  .tb-group input[type="number"] {
+    width: 56px;
+    text-align: center;
+  }
+  .tb-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 13px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .tb-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .tb-btn:active { transform: translateY(0); }
+  .btn-print {
+    background: linear-gradient(135deg, #F59E0B, #EA580C);
+    color: #FFF;
+    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+  }
+  .btn-sec {
+    background: #334155;
+    color: #F8FAFC;
+  }
+  .btn-soft {
+    background: #0EA5E9;
+    color: #FFF;
+  }
+  .tb-status {
+    width: 100%;
+    max-width: 1320px;
+    margin: 7px auto 0;
+    font-size: 11.5px;
+    color: #94A3B8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tb-status strong { color: #FDE68A; }
+  .tb-tip { color: #BAE6FD; }
+
+  /* ================= OVERLAY DE PROGRESSO ================= */
+  #progressOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+  }
+  #progressOverlay.active { display: flex; }
+  .prog-card {
+    background: #FFF;
+    border-radius: 18px;
+    padding: 26px 32px;
+    width: min(92vw, 420px);
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .prog-card h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-size: 20px;
+  }
+  .prog-card p {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+  }
+  .prog-bar {
+    height: 14px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #16A34A, #0EA5E9, #8B5CF6, #F59E0B);
+    transition: width 0.15s ease;
+  }
+
+  /* ================= ÁREA DE PÁGINAS A4 ================= */
+  #bookContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 14px 48px;
+  }
+  body.spread-mode #bookContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 210mm);
+    justify-content: center;
+    gap: 10px 6px;
+  }
+  body.spread-mode .sheet.cover-front {
+    grid-column: 2;
+  }
+
+  .sheet {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    background: var(--paper);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  /* Frente (página ímpar): margem interna maior à ESQUERDA */
+  .sheet.side-right {
+    padding: 8mm 8mm 7mm 16mm;
+  }
+  /* Verso (página par): margem interna maior à DIREITA */
+  .sheet.side-left {
+    padding: 8mm 16mm 7mm 8mm;
+  }
+  /* Indicador sutil de lombada/espiral apenas na tela */
+  @media screen {
+    .sheet.side-right::before,
+    .sheet.side-left::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6mm;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(100,116,139,0.22) 1.2mm, transparent 1.35mm);
+      background-size: 6mm 10.5mm;
+      background-repeat: repeat-y;
+    }
+    .sheet.side-right::before { left: 2.5mm; }
+    .sheet.side-left::before { right: 2.5mm; }
+    .sheet.placeholder-sheet {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 16px;
+      border: 2px dashed #CBD5E1;
+      background: #F8FAFC;
+    }
+  }
+
+  /* ================= CAPA E PÁGINAS INICIAIS ================= */
+  .cover-sheet {
+    padding: 0 !important;
+    background: linear-gradient(160deg, #FFFBEB 0%, #FFFFFF 38%, #EFF6FF 72%, #FDF2F8 100%);
+  }
+  .cover-sheet::before { display: none !important; }
+  .cover-inner {
+    height: 100%;
+    padding: 16mm 14mm 14mm 18mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .cover-ribbon-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 10mm;
+    background: repeating-linear-gradient(
+      90deg,
+      #EF4444 0 30mm,
+      #F59E0B 30mm 60mm,
+      #10B981 60mm 90mm,
+      #0EA5E9 90mm 120mm,
+      #8B5CF6 120mm 150mm,
+      #EC4899 150mm 180mm,
+      #F97316 180mm 210mm
+    );
+  }
+  .cover-ribbon-bot {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 7mm;
+    background: repeating-linear-gradient(
+      90deg,
+      #0EA5E9 0 30mm,
+      #8B5CF6 30mm 60mm,
+      #EC4899 60mm 90mm,
+      #F59E0B 90mm 120mm,
+      #10B981 120mm 150mm,
+      #EF4444 150mm 180mm,
+      #0284C7 180mm 210mm
+    );
+  }
+  .cover-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: center;
+    background: #1E293B;
+    color: #FDE68A;
+    padding: 6px 18px;
+    border-radius: 99px;
+    font-family: var(--font-display);
+    font-size: 13pt;
+    letter-spacing: 1px;
+    margin-top: 8mm;
+  }
+  .cover-title-box {
+    text-align: center;
+    margin-top: 4mm;
+  }
+  .cover-big-num {
+    font-family: var(--font-display);
+    font-size: 98pt;
+    font-weight: 700;
+    line-height: 0.88;
+    background: linear-gradient(135deg, #EF4444 0%, #F59E0B 35%, #10B981 68%, #0284C7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -2px;
+  }
+  .cover-title {
+    font-family: var(--font-display);
+    font-size: 42pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 2mm 0 0;
+    letter-spacing: -0.5px;
+  }
+  .cover-sub {
+    font-size: 14.5pt;
+    font-weight: 800;
+    color: #475569;
+    margin: 4mm auto 0;
+    max-width: 150mm;
+    line-height: 1.35;
+  }
+  .cover-demo-grid {
+    margin: 8mm auto;
+    display: grid;
+    grid-template-columns: repeat(9, 13mm);
+    grid-template-rows: repeat(6, 13mm);
+    gap: 1.8mm;
+    padding: 4.5mm;
+    background: #FFF;
+    border-radius: 16px;
+    border: 3px solid #E2E8F0;
+    box-shadow: 0 10px 26px rgba(15,23,42,0.09);
+  }
+  .cd-cell {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 16pt;
+    font-weight: 700;
+    color: #334155;
+    border-radius: 7px;
+    background: #F8FAFC;
+  }
+  .cd-h1 { background: #FEE2E2; color: #B91C1C; border: 2px solid #EF4444; }
+  .cd-h2 { background: #DCFCE7; color: #15803D; border: 2px solid #16A34A; }
+  .cd-h3 { background: #E0F2FE; color: #0369A1; border: 2px solid #0284C7; }
+  .cd-h4 { background: #EDE9FE; color: #6D28D9; border: 2px solid #8B5CF6; }
+  .cd-h5 { background: #FEF3C7; color: #B45309; border: 2px solid #F59E0B; }
+
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4mm;
+    margin: 2mm 0 4mm;
+  }
+  .cs-card {
+    background: #FFF;
+    border-radius: 14px;
+    padding: 4.5mm 3mm;
+    text-align: center;
+    border: 2.5px solid var(--c, #CBD5E1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  .cs-card .num {
+    font-family: var(--font-display);
+    font-size: 20pt;
+    font-weight: 700;
+    color: var(--c);
+    line-height: 1.05;
+  }
+  .cs-card .lbl {
+    font-size: 8.8pt;
+    font-weight: 800;
+    color: #334155;
+    margin-top: 1.5mm;
+  }
+  .cover-footer {
+    text-align: center;
+    font-size: 10pt;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 4mm;
+  }
+
+  /* Páginas internas de introdução */
+  .intro-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #E2E8F0;
+    padding-bottom: 3.5mm;
+    margin-bottom: 4.5mm;
+  }
+  .intro-header h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 20pt;
+    color: #0F172A;
+  }
+  .intro-badge {
+    background: #1E293B;
+    color: #FDE68A;
+    font-family: var(--font-display);
+    font-size: 9pt;
+    padding: 2mm 4mm;
+    border-radius: 99px;
+  }
+  .owner-box {
+    background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+    border: 2.5px dashed #F59E0B;
+    border-radius: 14px;
+    padding: 5mm 6mm;
+    margin-bottom: 5mm;
+  }
+  .owner-box h3 {
+    margin: 0 0 3mm;
+    font-family: var(--font-display);
+    font-size: 13pt;
+    color: #92400E;
+  }
+  .fill-line {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #334155;
+    margin-top: 3mm;
+  }
+  .fill-line span.line {
+    flex: 1;
+    border-bottom: 2px dotted #92400E;
+    height: 1.5mm;
+  }
+  .levels-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.8mm;
+    margin-bottom: 5mm;
+  }
+  .lv-card {
+    display: grid;
+    grid-template-columns: 36mm 1fr auto;
+    align-items: center;
+    gap: 3.5mm;
+    padding: 3mm 4mm;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 2px solid var(--c);
+  }
+  .lv-name {
+    font-family: var(--font-display);
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: var(--c);
+  }
+  .lv-desc {
+    font-size: 8.8pt;
+    color: #1E293B;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .lv-arrows {
+    font-size: 10.5pt;
+    font-weight: 900;
+    color: var(--c);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .info-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    margin-bottom: 4mm;
+  }
+  .info-card {
+    background: #F8FAFC;
+    border: 2px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 4mm;
+  }
+  .info-card h4 {
+    margin: 0 0 2mm;
+    font-family: var(--font-display);
+    font-size: 11pt;
+    color: #0F172A;
+  }
+  .info-card ul {
+    margin: 0;
+    padding-left: 4.5mm;
+    font-size: 8.6pt;
+    line-height: 1.45;
+    color: #334155;
+    font-weight: 600;
+  }
+  .months-track {
+    background: #F0F9FF;
+    border: 2px solid #7DD3FC;
+    border-radius: 12px;
+    padding: 3.5mm 4mm;
+  }
+  .months-track h4 {
+    margin: 0 0 2.5mm;
+    font-family: var(--font-display);
+    font-size: 10.5pt;
+    color: #0369A1;
+  }
+  .months-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2.2mm;
+  }
+  .m-box {
+    background: #FFF;
+    border: 1.5px solid #38BDF8;
+    border-radius: 7px;
+    padding: 2mm;
+    text-align: center;
+    font-size: 8pt;
+    font-weight: 800;
+    color: #0C4A6E;
+  }
+  .m-box .m-chk {
+    display: block;
+    width: 4.5mm;
+    height: 4.5mm;
+    border: 1.6px solid #0284C7;
+    border-radius: 4px;
+    margin: 1.2mm auto 0;
+  }
+
+  /* Catálogo dos 20 Temas */
+  .themes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.8mm;
+  }
+  .th-card {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    padding: 2.8mm 3.5mm;
+    border-radius: 11px;
+    background: var(--tbg);
+    border: 1.8px solid var(--tc);
+  }
+  .th-ico {
+    width: 8.5mm;
+    height: 8.5mm;
+    border-radius: 8px;
+    background: var(--tc);
+    color: #FFF;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .th-ico svg { width: 5.5mm; height: 5.5mm; }
+  .th-name {
+    font-family: var(--font-display);
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.15;
+  }
+  .th-meta {
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  /* Rastreador 365 dias */
+  .tracker-365 {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 1.3mm;
+    margin-top: 2mm;
+  }
+  .tk-sq {
+    height: 7.4mm;
+    border: 1.2px solid #94A3B8;
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    font-size: 5.8pt;
+    font-weight: 800;
+    color: #475569;
+    background: #FFF;
+  }
+  .tk-sq.tier-0 { border-color: #86EFAC; background: #F0FDF4; }
+  .tk-sq.tier-1 { border-color: #7DD3FC; background: #F0F9FF; }
+  .tk-sq.tier-2 { border-color: #FCD34D; background: #FFFBEB; }
+  .tk-sq.tier-3 { border-color: #FCA5A5; background: #FEF2F2; }
+  .tk-sq.tier-4 { border-color: #C4B5FD; background: #F5F3FF; }
+
+  .goals-box {
+    margin-top: 5mm;
+    background: #FDF2F8;
+    border: 2px dashed #EC4899;
+    border-radius: 12px;
+    padding: 4mm 5mm;
+  }
+  .goals-box h4 {
+    margin: 0 0 2.5mm;
+    font-family: var(--font-display);
+    font-size: 10.5pt;
+    color: #9D174D;
+  }
+  .ruled {
+    border-bottom: 1.5px dotted #F472B6;
+    height: 7.5mm;
+  }
+
+  /* ================= PÁGINA DE JOGO ================= */
+  .puzzle-header {
+    background: var(--tbg);
+    border: 2.2px solid var(--tc);
+    border-radius: 11px;
+    padding: 2.4mm 3.4mm 2mm;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+    flex-shrink: 0;
+  }
+  .ph-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+  }
+  .ph-left {
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+    min-width: 0;
+  }
+  .day-pill {
+    background: var(--tc);
+    color: #FFF;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 9.5pt;
+    padding: 1.2mm 2.8mm;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1.05;
+    flex-shrink: 0;
+  }
+  .day-pill small {
+    display: block;
+    font-size: 5.5pt;
+    letter-spacing: 0.5px;
+    opacity: 0.92;
+  }
+  .ph-icon {
+    width: 8mm;
+    height: 8mm;
+    border-radius: 7px;
+    background: #FFF;
+    border: 1.5px solid var(--tc);
+    color: var(--tc);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .ph-icon svg { width: 5.1mm; height: 5.1mm; }
+  .ph-titles { min-width: 0; }
+  .ph-theme {
+    font-family: var(--font-display);
+    font-size: 12.2pt;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ph-sub {
+    font-size: 7.2pt;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 0.5mm;
+  }
+  .ph-right {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+    flex-shrink: 0;
+  }
+  .lvl-badge {
+    background: var(--lbg);
+    color: var(--lc);
+    border: 1.6px solid var(--lc);
+    border-radius: 8px;
+    padding: 1mm 2.4mm;
+    text-align: center;
+    line-height: 1.05;
+  }
+  .lvl-badge .lv-txt {
+    font-family: var(--font-display);
+    font-size: 7.6pt;
+    font-weight: 700;
+    display: block;
+  }
+  .lvl-badge .lv-stars {
+    font-size: 6.5pt;
+    letter-spacing: 0.5px;
+    display: block;
+  }
+  .compass {
+    width: 8.5mm;
+    height: 8.5mm;
+    background: #FFF;
+    border: 1.4px solid #CBD5E1;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+  }
+  .compass svg { width: 7.4mm; height: 7.4mm; }
+
+  .ph-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 7.1pt;
+    font-weight: 800;
+    color: #334155;
+    border-top: 1px dashed rgba(15,23,42,0.18);
+    padding-top: 1.3mm;
+    gap: 3mm;
+  }
+  .ph-meta .field-line {
+    display: inline-block;
+    border-bottom: 1px solid #64748B;
+    height: 2.4mm;
+    margin-left: 1mm;
+  }
+  .done-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.2mm;
+  }
+  .done-chk .sq {
+    width: 3.1mm;
+    height: 3.1mm;
+    border: 1.4px solid var(--tc);
+    border-radius: 3px;
+    background: #FFF;
+    display: inline-block;
+  }
+
+  /* Grade principal */
+  .puzzle-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.6mm;
+    padding: 2.6mm 0 1.4mm;
+    min-height: 0;
+  }
+  .grid-frame {
+    position: relative;
+    background: #FFFFFF;
+    border: 2.4px solid var(--tc);
+    border-radius: 9px;
+    padding: 1.2mm;
+    box-shadow: inset 0 0 0 1px rgba(15,23,42,0.04);
+    flex-shrink: 0;
+  }
+  .letter-grid {
+    display: grid;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .lg-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-grid);
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background-color 0.08s;
+  }
+  .lg-cell:hover {
+    background: rgba(14, 165, 233, 0.14);
+  }
+  .lg-cell.selected-start {
+    background: #FDE047 !important;
+    color: #0F172A !important;
+    outline: 1.5px solid #CA8A04;
+    z-index: 2;
+  }
+  .lg-cell.found-cell {
+    background: var(--fbg, #BBF7D0);
+    color: #0F172A;
+    font-weight: 900;
+  }
+  body.show-solutions .lg-cell.sol-cell {
+    background: var(--tbg) !important;
+    color: #0F172A !important;
+    font-weight: 900;
+    box-shadow: inset 0 0 0 0.8px var(--tc);
+  }
+  body.show-solutions .lg-cell:not(.sol-cell) {
+    color: #CBD5E1;
+  }
+
+  /* Banco de palavras */
+  .word-bank {
+    width: 100%;
+    background: #F8FAFC;
+    border: 1.4px solid #CBD5E1;
+    border-top: 2.2px solid var(--tc);
+    border-radius: 9px;
+    padding: 1.4mm 2.2mm 1.6mm;
+    flex-shrink: 0;
+  }
+  .wb-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #1E293B;
+    margin-bottom: 0.8mm;
+  }
+  .wb-note {
+    font-family: var(--font-body);
+    font-size: 5.9pt;
+    font-weight: 700;
+    color: #64748B;
+  }
+  .wb-list {
+    display: grid;
+    gap: 0 2.0mm;
+    width: 100%;
+  }
+  .wb-item {
+    display: flex;
+    align-items: center;
+    gap: 1.1mm;
+    font-weight: 800;
+    color: #1E293B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .wb-chk {
+    flex-shrink: 0;
+    border: 1.1px solid var(--tc);
+    border-radius: 2px;
+    background: #FFF;
+    display: inline-block;
+  }
+  .wb-item.done {
+    color: #94A3B8;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--tc);
+  }
+  .wb-item.done .wb-chk {
+    background: var(--tc);
+    position: relative;
+  }
+
+  /* Rodapé de cada folha (frente = direita / verso = esquerda) */
+  .sheet-footer {
+    height: 5.2mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 6.4pt;
+    font-weight: 700;
+    color: #64748B;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 0.9mm;
+    flex-shrink: 0;
+  }
+  .side-left .sheet-footer {
+    flex-direction: row-reverse;
+  }
+  .page-num-pill {
+    background: #1E293B;
+    color: #FFF;
+    font-family: var(--font-display);
+    font-size: 6.8pt;
+    font-weight: 700;
+    padding: 0.4mm 2.2mm;
+    border-radius: 99px;
+  }
+
+  /* ================= GABARITO COMPACTO (4 POR PÁGINA) ================= */
+  .sol-grid-page {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4mm;
+    padding: 2mm 0;
+    min-height: 0;
+  }
+  .sol-card {
+    border: 1.8px solid var(--tc);
+    border-radius: 10px;
+    background: #FFF;
+    padding: 2.2mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+  }
+  .sol-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--tbg);
+    border-radius: 6px;
+    padding: 1.2mm 2.4mm;
+    font-family: var(--font-display);
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 1.4mm;
+  }
+  .sol-head span.sh-r {
+    font-family: var(--font-body);
+    font-size: 6.2pt;
+    font-weight: 800;
+    color: var(--tc);
+  }
+  .sol-mini-grid {
+    display: grid;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .sm-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-grid);
+    font-weight: 700;
+    line-height: 1;
+    color: #E2E8F0;
+  }
+  .sm-cell.on {
+    background: var(--tbg);
+    color: #0F172A;
+    font-weight: 900;
+  }
+  .sol-foot {
+    font-size: 6pt;
+    color: #64748B;
+    font-weight: 700;
+    margin-top: 1mm;
+  }
+
+  /* Contracapa */
+  .back-cover-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18mm 14mm;
+    background: linear-gradient(155deg, #EFF6FF 0%, #FFFFFF 45%, #FFFBEB 100%);
+  }
+  .trophy-circle {
+    width: 44mm;
+    height: 44mm;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FDE047, #F59E0B);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 28px rgba(245,158,11,0.35);
+    margin-bottom: 8mm;
+  }
+  .back-title {
+    font-family: var(--font-display);
+    font-size: 32pt;
+    color: #0F172A;
+    margin: 0 0 4mm;
+  }
+  .back-text {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #475569;
+    max-width: 140mm;
+    line-height: 1.5;
+    margin-bottom: 10mm;
+  }
+  .cert-box {
+    width: 148mm;
+    border: 3px dashed #0284C7;
+    background: #FFF;
+    border-radius: 16px;
+    padding: 8mm;
+    text-align: left;
+  }
+  .cert-box h3 {
+    margin: 0 0 4mm;
+    font-family: var(--font-display);
+    font-size: 14pt;
+    color: #0369A1;
+    text-align: center;
+  }
+
+  /* ================= IMPRESSÃO A4 FRENTE E VERSO ================= */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      background: #FFF !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .no-print { display: none !important; }
+    #bookContainer {
+      display: block !important;
+      padding: 0 !important;
+      gap: 0 !important;
+    }
+    .sheet {
+      margin: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      width: 210mm !important;
+      height: 297mm !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .placeholder-sheet { display: none !important; }
+    .lg-cell:hover { background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <div class="tb-inner">
+    <div class="tb-brand">
+      <div class="tb-logo">365</div>
+      <div>
+        <h1>Caderno 365 Caça-Palavras</h1>
+        <p>20 Temas • 20 a 200 palavras • Frente e Verso A4 • 7 a 60+ anos</p>
+      </div>
+    </div>
+
+    <div class="tb-controls">
+      <div class="tb-group">
+        <label>Dias:</label>
+        <input type="number" id="dayFrom" min="1" max="365" value="1">
+        <span>até</span>
+        <input type="number" id="dayTo" min="1" max="365" value="365">
+      </div>
+
+      <div class="tb-group">
+        <label>Nível:</label>
+        <select id="filterLevel">
+          <option value="all">Todos os níveis</option>
+          <option value="0">Fácil (20–35)</option>
+          <option value="1">Médio (36–60)</option>
+          <option value="2">Intermediário (61–95)</option>
+          <option value="3">Difícil (96–140)</option>
+          <option value="4">Muito Difícil (141–200)</option>
+        </select>
+      </div>
+
+      <div class="tb-group">
+        <label>Tema:</label>
+        <select id="filterTheme">
+          <option value="all">Todos (20 temas)</option>
+        </select>
+      </div>
+
+      <div class="tb-group">
+        <label>Ordem:</label>
+        <select id="orderMode">
+          <option value="progressive">Progressiva (1→365)</option>
+          <option value="mixed">Mista (alternar níveis)</option>
+        </select>
+      </div>
+
+      <button class="tb-btn btn-soft" id="btnApply">Aplicar</button>
+      <button class="tb-btn btn-print" id="btnPrint">🖨️ Imprimir Frente e Verso</button>
+      <button class="tb-btn btn-sec" id="btnReset">↺ Limpar marcações</button>
+    </div>
+
+    <div class="tb-controls" style="width:100%;">
+      <div class="tb-group"><label><input type="checkbox" id="chkCover" checked> Capa e Introdução (4 págs)</label></div>
+      <div class="tb-group"><label><input type="checkbox" id="chkSolutionsBook"> Incluir Gabarito Compacto (4/pág)</label></div>
+      <div class="tb-group"><label><input type="checkbox" id="chkBackCover" checked> Contracapa</label></div>
+      <div class="tb-group"><label><input type="checkbox" id="chkHighlightSol"> Destacar soluções na tela</label></div>
+      <div class="tb-group"><label><input type="checkbox" id="chkSpread"> Visualizar frente e verso lado a lado</label></div>
+    </div>
+  </div>
+  <div class="tb-status">
+    <span id="statusText">Preparando caderno...</span>
+    <span class="tb-tip">Dica de impressão: A4 • Escala 100% • Margens "Nenhuma" • <strong>Frente e verso (virar na borda longa)</strong> • Ativar gráficos de fundo. Na tela: clique na 1ª e na última letra para marcar!</span>
+  </div>
+</div>
+
+<div id="progressOverlay" class="no-print">
+  <div class="prog-card">
+    <h2 id="progTitle">Gerando páginas para impressão...</h2>
+    <p id="progDesc">Aguarde um instante enquanto montamos todos os jogos.</p>
+    <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<main id="bookContainer"></main>
+
+<script>
+// ================= BANCO CURADO: 20 TEMAS, 4.636 PALAVRAS =================
+const THEMES = [{"id":"animais","label":"Animais do Brasil e do Mundo","color":"#D93848","bg":"#FFF1F2","icon":"paw","words":["CACHORRO","GATO","CAVALO","VACA","PORCO","OVELHA","CABRA","COELHO","GALINHA","GALO","PATO","GANSO","PERU","PINTINHO","BURRO","MULA","BOI","TOURO","BODE","ÉGUA","LEÃO","TIGRE","ONÇA","LEOPARDO","PANTERA","CHITA","LINCE","LOBO","RAPOSA","URSO","PANDA","COALA","CANGURU","ELEFANTE","GIRAFA","ZEBRA","HIPOPÓTAMO","RINOCERONTE","CAMELO","DROMEDÁRIO","MACACO","GORILA","CHIMPANZÉ","ORANGOTANGO","LÊMURE","PREGUIÇA","TAMANDUÁ","TATU","CAPIVARA","PACA","CUTIA","ANTA","LONTRA","CASTOR","ESQUILO","RATO","CAMUNDONGO","HAMSTER","TOUPEIRA","MORCEGO","BALEIA","GOLFINHO","TUBARÃO","FOCA","MORSA","PEIXE","SALMÃO","ATUM","SARDINHA","BACALHAU","PIRANHA","TILÁPIA","TRUTA","CARPA","ENGUIA","RAIA","POLVO","LULA","SIRI","CARANGUEJO","LAGOSTA","CAMARÃO","MEXILHÃO","OSTRA","MARISCO","CORAL","ESPONJA","TARTARUGA","JABUTI","CÁGADO","JACARÉ","CROCODILO","COBRA","JIBOIA","SUCURI","CASCAVEL","JARARACA","IGUANA","CAMALEÃO","LAGARTO","LAGARTIXA","SAPO","PERERECA","SALAMANDRA","ÁGUIA","FALCÃO","GAVIÃO","CORUJA","URUBU","CONDOR","FLAMINGO","CISNE","GARÇA","PELICANO","TUCANO","ARARA","PAPAGAIO","PERIQUITO","CALOPSITA","CANÁRIO","SABIÁ","COLIBRI","PARDAL","POMBO","ANDORINHA","CORVO","CEGONHA","PINGUIM","AVESTRUZ","EMA","PAVÃO","FAISÃO","CODORNA","MARRECO","CACATUA","ANU","JANDAIA","CARDEAL","GRALHA","SERIEMA","ABELHA","VESPA","FORMIGA","CUPIM","BORBOLETA","MARIPOSA","JOANINHA","BESOURO","GRILO","CIGARRA","GAFANHOTO","LIBÉLULA","MOSQUITO","PERNILONGO","MOSCA","PULGA","BARATA","ARANHA","ESCORPIÃO","MINHOCA","CARACOL","LESMA","LACRAIA","CENTOPEIA","BÚFALO","BISÃO","ALCE","RENA","VEADO","CERVO","GAZELA","ANTÍLOPE","JAVALI","HIENA","CHACAL","TEXUGO","DONINHA","FURÃO","MANGUSTO","SURICATO","QUATI","GUAXINIM","GAMBÁ","MARMOTA","CHINCHILA","PREÁ","OURIÇO","PANGOLIM","ARIRANHA","ORCA","NARVAL","CACHALOTE","PIRAÍBA","DOURADO","LAMBARI","BAGRE","TRAÍRA","PINTADO","TUCUNARÉ","PACU","TAMBAQUI","CAÇÃO","LINGUADO","GAROUPA","ROBALO","CORVINA","TAINHA","MERLUZA","CARÁ","MANDI","OCELOTE","JAGUATIRICA","PUMA","SUÇUARANA","JUPARÁ","TUIUIÚ","HARPIA","CARCARÁ","JAÓ","INHAMBU","PERDIZ","MUTUM","JACU","IRERÊ","MARIMBONDO","VAGALUME","PERCEVEJO","CARRAPATO","PIOLHO","ÍBIS","TORDO","TAPIR","GNU","LHAMA","ALPACA","VICUNHA","GUANACO","IAQUE","OKAPI","MANDRIL","BABUÍNO","SAGUI","MURIQUI","BUGIO","MICO","BOTO","SANGUESSUGA","MEDUSA","ANÊMONA","CRACA","NAUTILUS","PÁSSARO","POTRO","BEZERRO","LEITÃO","CORDEIRO","FILHOTE","GARROTE","GALETO","PINTASSILGO"]},{"id":"frutas_legumes","label":"Frutas, Legumes e Temperos","color":"#1E9C8B","bg":"#ECFBF8","icon":"leaf","words":["ABACATE","ABACAXI","ABÓBORA","ABOBRINHA","AÇAFRÃO","AÇAÍ","ACELGA","ACEROLA","AGRIÃO","AIPO","ALCACHOFRA","ALECRIM","ALFACE","ALHO","ALMEIRÃO","AMEIXA","AMÊNDOA","AMENDOIM","AMORA","ANIS","ASPARGO","ATEMOIA","AVELÃ","AZEITONA","BACABA","BACURI","BANANA","BATATA","BAUNILHA","BERINJELA","BETERRABA","BERGAMOTA","BRÓCOLIS","BURITI","CACAU","CAJÁ","CAJU","CAMOMILA","CAQUI","CARAMBOLA","CASTANHA","CEBOLA","CEBOLINHA","CENOURA","CEREJA","CHUCHU","COENTRO","COGUMELO","COMINHO","COUVE","CRAVO","CUPUAÇU","DAMASCO","ENDRO","ERVA","ERVILHA","ESCAROLA","ESPINAFRE","ESTRAGÃO","FAVA","FIGO","FRAMBOESA","GENGIBRE","GERGELIM","GOIABA","GRAVIOLA","GUARANÁ","HORTELÃ","INHAME","JABUTICABA","JACA","JAMBO","JENIPAPO","JILÓ","KIWI","LARANJA","LENTILHA","LIMA","LIMÃO","LOURO","MAÇÃ","MACADÂMIA","MAMÃO","MANDIOCA","MANGA","MANGABA","MANJERICÃO","MARACUJÁ","MAXIXE","MELANCIA","MELÃO","MILHO","MIRTILO","MORANGO","MOSTARDA","MURICI","NABO","NECTARINA","NOZES","ORÉGANO","PALMITO","PÁPRICA","PEPINO","PEQUI","PERA","PÊSSEGO","PIMENTA","PIMENTÃO","PINHÃO","PISTACHE","PITANGA","PITAYA","QUIABO","RABANETE","REPOLHO","ROMÃ","RÚCULA","SALSA","SALSINHA","SÁLVIA","SERIGUELA","SOJA","TAMARINDO","TANGERINA","TOMATE","TOMILHO","TRIGO","UMBU","URUCUM","UVA","VAGEM","MEXERICA","CAMBUCI","CAGAITA","ARAÇÁ","GABIROBA","MANGOSTÃO","LICHIA","RAMBUTÃ","FISÁLIS","NÊSPERA","CIDRA","POMELO","TORANJA","ALCAPARRA","CANELA","CARDAMOMO","CÚRCUMA","FUNCHO","SEGURELHA","ALFAFA","SEMENTE","BROTO","RAIZ","FOLHA","TÂMARA","CHIA","LINHAÇA","QUINOA","AMARANTO","AVEIA","CENTEIO","CEVADA","ARROZ","FEIJÃO","PAINÇO","SORGO","AIPIM","MACAXEIRA","BAROA","PORÓ","CHALOTA","NIRÁ","CHICÓRIA","RADICCHIO","CATALONHA","ENDÍVIA","TAIOBA","BERTALHA","BELDROEGA","VINAGREIRA","SERRALHA","PUPUNHA","TUCUMÃ","BUTIÁ","JERIVÁ","MACAÚBA","BABAÇU","LICURI","SAPOTI","CIRIGUELA","PINHA","BIRIBÁ","INGÁ","JATOBÁ","BARU","ARATICUM","MAROLO","CAMBUCÁ","GRUMIÇAMA","CABELUDINHA","UVAIA","JUÇARA","PINDAÍBA","BICUÍBA","JARACATIÁ","BIQUINHO","MALAGUETA","CUMARI","CAIENA","CÍTRICO","SHIMEJI","SHIITAKE","TRUFA","ALFARROBA","FRUTA","GRÃO","NOZ","TAMARILHO","BABACO"]},{"id":"gastronomia","label":"Cozinha e Gastronomia","color":"#D96B43","bg":"#FFF4EF","icon":"utensils","words":["ARROZ","FEIJÃO","MACARRÃO","LASANHA","PIZZA","HAMBÚRGUER","PASTEL","COXINHA","EMPADA","ESFIHA","KIBE","QUIBE","BOLINHO","ACARAJÉ","VATAPÁ","CARURU","MOQUECA","FEIJOADA","FAROFA","VINAGRETE","CHURRASCO","PICANHA","ALCATRA","MAMINHA","FRALDINHA","COSTELA","LINGUIÇA","SALSICHA","PRESUNTO","MORTADELA","SALAME","BACON","OVO","OMELETE","PANQUECA","TAPIOCA","CUSCUZ","PAMONHA","CANJICA","CURAU","PIPOCA","BOLO","TORTA","PUDIM","MOUSSE","SORVETE","PICOLÉ","BRIGADEIRO","BEIJINHO","CAJUZINHO","COCADA","PAÇOCA","RAPADURA","GOIABADA","DOCE","GELEIA","MEL","COMPOTA","QUINDIM","SUSPIRO","RABANADA","SONHO","ROSQUINHA","BISCOITO","BOLACHA","WAFFLE","CROISSANT","BRIOCHE","BAGUETE","TORRADA","SANDUÍCHE","MISTO","BAURU","BEIRUTE","WRAP","SALADA","SOPA","CALDO","CANJA","ENSOPADO","PICADINHO","STROGONOFF","RISOTO","NHOQUE","RAVIÓLI","TALHARIM","ESPAGUETE","PENNE","FUSILLI","CAPELETTI","CALZONE","FOGAÇA","QUICHE","SUFLÊ","GRATINADO","PURÊ","POLENTA","PIRÃO","ANGU","RABADA","DOBRADINHA","BUCHADA","BAIÃO","SARAPATEL","GALINHADA","VIRADO","TROPEIRO","TUTU","CARNE","FRANGO","PEIXE","CAMARÃO","LULA","BACALHAU","ATUM","SARDINHA","QUEIJO","MUSSARELA","PRATO","PARMESÃO","PROVOLONE","GORGONZOLA","RICOTA","COALHO","MINAS","CHEDDAR","REQUEIJÃO","MANTEIGA","MARGARINA","IOGURTE","COALHADA","LEITE","CAFÉ","CHÁ","SUCO","VITAMINA","REFRESCO","LIMONADA","MATE","TERERÉ","CHIMARRÃO","CHOCOLATE","CAPPUCCINO","MILKSHAKE","CREME","MOLHO","KETCHUP","MOSTARDA","MAIONESE","AZEITE","VINAGRE","SHOYU","SAL","AÇÚCAR","FARINHA","FERMENTO","AMIDO","FUBÁ","POLVILHO","AVEIA","GRANOLA","MELADO","CALDA","COBERTURA","CHANTILLY","RECHEIO","PANELA","FRIGIDEIRA","CALDEIRÃO","ASSADEIRA","FORMA","TABULEIRO","BATEDEIRA","FOGÃO","FORNO","GELADEIRA","FREEZER","TORRADEIRA","CAFETEIRA","CHALEIRA","GARFO","FACA","COLHER","CONCHA","ESCUMADEIRA","ESPÁTULA","RALADOR","PENEIRA","ABRIDOR","TAMPA","TIGELA","COPO","TAÇA","XÍCARA","CANECA","JARRA","BANDEJA","GUARDANAPO","TOALHA","AVENTAL","TÁBUA","ROLO","FUÊ","BALANÇA","TERMÔMETRO","AMPULHETA","ESPETO","GRELHA","RESTAURANTE","PADARIA","CONFEITARIA","PIZZARIA","LANCHONETE","CAFETERIA","CANTINA","BOTECO","SORVETERIA","MERCADO","RECEITA","TEMPERO","REFOGADO","COZIDO","ASSADO","FRITO","GRELHADO","EMPANADO","MARINAR","SABOR","AROMA","TEXTURA","TEMPERADO","PICANTE","SALGADO","AZEDO","AMARGO","CROCANTE","CREMOSO","FONDUE","SAGU","CANAPÉ"]},{"id":"corpo_saude","label":"Corpo Humano e Saúde","color":"#DF3B67","bg":"#FFF0F4","icon":"heart","words":["CABEÇA","ROSTO","TESTA","SOBRANCELHA","OLHO","PÁLPEBRA","CÍLIO","PUPILA","ÍRIS","RETINA","NARIZ","NARINA","BOCA","LÁBIO","DENTE","GENGIVA","LÍNGUA","QUEIXO","BOCHECHA","ORELHA","OUVIDO","PESCOÇO","GARGANTA","NUCA","OMBRO","BRAÇO","COTOVELO","ANTEBRAÇO","PULSO","PUNHO","MÃO","PALMA","DEDO","POLEGAR","INDICADOR","ANELAR","UNHA","PEITO","TÓRAX","COSTELA","ABDÔMEN","BARRIGA","UMBIGO","CINTURA","QUADRIL","COSTA","COLUNA","VÉRTEBRA","PERNA","COXA","JOELHO","CANELA","PANTURRILHA","TORNOZELO","CALCANHAR","SOLA","PELE","CABELO","PELO","BARBA","BIGODE","OSSO","CRÂNIO","MANDÍBULA","CLAVÍCULA","ESTERNO","ÚMERO","RÁDIO","ULNA","PELVE","FÊMUR","PATELA","TÍBIA","FÍBULA","ESQUELETO","ARTICULAÇÃO","CARTILAGEM","LIGAMENTO","TENDÃO","MÚSCULO","BÍCEPS","TRÍCEPS","GLÚTEO","CORAÇÃO","VEIA","ARTÉRIA","CAPILAR","SANGUE","PLASMA","PULMÃO","TRAQUEIA","BRÔNQUIO","DIAFRAGMA","CÉREBRO","NEURÔNIO","NERVO","MEDULA","ESTÔMAGO","FÍGADO","PÂNCREAS","BAÇO","INTESTINO","RIM","BEXIGA","TIREOIDE","GLÂNDULA","CÉLULA","TECIDO","ÓRGÃO","SISTEMA","DIGESTÃO","RESPIRAÇÃO","CIRCULAÇÃO","VISÃO","AUDIÇÃO","OLFATO","PALADAR","TATO","REFLEXO","SAÚDE","HIGIENE","BANHO","SABONETE","XAMPU","ESCOVA","PASTA","FIO","PERFUME","VACINA","REMÉDIO","CÁPSULA","COMPRIMIDO","XAROPE","POMADA","CURATIVO","BANDAGEM","GAZE","ALGODÃO","ÁLCOOL","TERMÔMETRO","ESTETOSCÓPIO","SERINGA","RECEITA","EXAME","CONSULTA","MÉDICO","ENFERMEIRO","DENTISTA","PSICOLOGIA","NUTRIÇÃO","HOSPITAL","CLÍNICA","FARMÁCIA","AMBULÂNCIA","MACA","GESSO","MULETA","VITAMINA","PROTEÍNA","CÁLCIO","FERRO","FIBRA","ÁGUA","HIDRATAÇÃO","SONO","DESCANSO","EXERCÍCIO","CAMINHADA","CORRIDA","ALONGAMENTO","POSTURA","EQUILÍBRIO","ENERGIA","IMUNIDADE","PREVENÇÃO","SORRISO","VITALIDADE","FÔLEGO","BATIMENTO","PRESSÃO","TEMPERATURA","PESO","ALTURA","CICATRIZ","RUGA","PINTA","SARDAS","POROS","CUTÍCULA","SALIVA","SUOR","LÁGRIMA","AMÍGDALA","LARINGE","FARINGE","ESÔFAGO","VESÍCULA","APÊNDICE","RETO","URETRA","ÚTERO","OVÁRIO","PLACENTA","EMBRIÃO","GÊMEO","GENÉTICA","GENOMA","ENZIMA","HORMÔNIO","INSULINA","ADRENALINA","DOPAMINA","MELATONINA","ENDORFINA","ANTICORPO","BACTÉRIA","VÍRUS","FUNGO","ALERGIA","FEBRE","TOSSE","GRIPE","RESFRIADO","DOR","CÃIBRA","INCHAÇO","TONTURA","FADIGA","ESTRESSE","CALMA","FOCO","MEMÓRIA","CUIDAR","SAUDÁVEL","CURAR","SARAR","OLHAR","OUVIR","CHEIRAR","RESPIRAR"]},{"id":"profissoes","label":"Profissões e Ofícios","color":"#3B7094","bg":"#EEF5FA","icon":"briefcase","words":["MÉDICO","ENFERMEIRO","DENTISTA","PSICÓLOGO","NUTRICIONISTA","FARMACÊUTICO","VETERINÁRIO","CIRURGIÃO","PEDIATRA","PROFESSOR","PEDAGOGO","DIRETOR","REITOR","BIBLIOTECÁRIO","HISTORIADOR","GEÓGRAFO","BIÓLOGO","QUÍMICO","FÍSICO","MATEMÁTICO","CIENTISTA","PESQUISADOR","ASTRÔNOMO","GEÓLOGO","ARQUEÓLOGO","SOCIÓLOGO","FILÓSOFO","ESCRITOR","POETA","JORNALISTA","REPÓRTER","EDITOR","REVISOR","TRADUTOR","LOCUTOR","APRESENTADOR","ATOR","ATRIZ","CINEASTA","FOTÓGRAFO","PINTOR","ESCULTOR","DESENHISTA","ILUSTRADOR","DESIGNER","ARQUITETO","URBANISTA","DECORADOR","ENGENHEIRO","TÉCNICO","ELETRICISTA","ENCANADOR","PEDREIRO","CARPINTEIRO","MARCENEIRO","SERRALHEIRO","SOLDADOR","MECÂNICO","FUNILEIRO","BORRACHEIRO","MOTORISTA","CAMINHONEIRO","TAXISTA","PILOTO","COPILOTO","COMISSÁRIO","AEROMOÇA","MARINHEIRO","CAPITÃO","NAVEGADOR","MAQUINISTA","ASTRONAUTA","MERGULHADOR","BOMBEIRO","POLICIAL","DELEGADO","DETETIVE","SOLDADO","GENERAL","GUARDA","VIGILANTE","PORTEIRO","CARTEIRO","ADVOGADO","JUIZ","PROMOTOR","DEFENSOR","TABELIÃO","ESCRIVÃO","CONTADOR","AUDITOR","ECONOMISTA","BANQUEIRO","CAIXA","GERENTE","VENDEDOR","CORRETOR","ATENDENTE","RECEPCIONISTA","SECRETÁRIO","ASSISTENTE","ADMINISTRADOR","EMPRESÁRIO","CONSULTOR","ANALISTA","PROGRAMADOR","DESENVOLVEDOR","TESTADOR","SUPORTE","PROJETISTA","COZINHEIRO","CHEF","PADEIRO","CONFEITEIRO","SALGADEIRO","GARÇOM","BARISTA","COPEIRO","AÇOUGUEIRO","PEIXEIRO","FEIRANTE","QUITANDEIRO","AGRICULTOR","FAZENDEIRO","LAVRADOR","APICULTOR","JARDINEIRO","FLORISTA","PAISAGISTA","COVEIRO","LIXEIRO","FAXINEIRO","DIARISTA","GOVERNANTA","MORDOMO","BABÁ","CUIDADOR","CABELEIREIRO","BARBEIRO","MANICURE","PEDICURE","MAQUIADOR","ESTETICISTA","MASSAGISTA","TATUADOR","ALFAIATE","COSTUREIRA","MODISTA","ESTILISTA","MODELO","SAPATEIRO","RELOJOEIRO","OURIVES","JOALHEIRO","MÚSICO","CANTOR","COMPOSITOR","MAESTRO","VIOLINISTA","PIANISTA","BATERISTA","GUITARRISTA","BAIXISTA","DANÇARINO","BAILARINA","COREÓGRAFO","MÁGICO","PALHAÇO","MALABARISTA","ACROBATA","ATLETA","TREINADOR","ÁRBITRO","PASTOR","PADRE","FREIRA","MONGE","SACERDOTE","PREFEITO","GOVERNADOR","SENADOR","DEPUTADO","VEREADOR","MINISTRO","DIPLOMATA","EMBAIXADOR","PRESIDENTE","CÔNSUL","CARTÓGRAFO","TIPÓGRAFO","IMPRESSOR","ENCADERNADOR","VIDRACEIRO","AZULEJISTA","GESSEIRO","TORNEIRO","OPERADOR","FISCAL","INSPETOR","PERITO","TOPÓGRAFO","ESTIVADOR","DESPACHANTE","AGENTE","GUIA","SOCORRISTA","INSTRUTOR","ESTAGIÁRIO","APRENDIZ","VOLUNTÁRIO","ARTESÃO","CERAMISTA","TECELÃO","BORDADEIRA","OLEIRO","FERREIRO","LENHEIRO","PESCADOR","VAQUEIRO","PEÃO","DOMADOR","DOULA","PARTEIRA","TERAPEUTA","SOMMELIER","VITRINISTA","CURADOR","ROTEIRISTA","DUBLADOR","ZELADOR","MOTOBOY","CARREGADOR","MANOBRISTA","RECREADOR","MONITOR","MENTOR","TUTOR","CHEFE","OPERÁRIO","LUSTRADOR"]},{"id":"esportes_brincadeiras","label":"Esportes e Brincadeiras","color":"#2D78F2","bg":"#EDF3FF","icon":"trophy","words":["FUTEBOL","VÔLEI","BASQUETE","HANDEBOL","TÊNIS","NATAÇÃO","ATLETISMO","GINÁSTICA","JUDÔ","KARATÊ","BOXE","ESGRIMA","CICLISMO","REMO","VELA","SURFE","SKATE","ESCALADA","CORRIDA","MARATONA","SALTO","DARDO","DISCO","PESO","VARA","GOLFE","HÓQUEI","RUGBY","BEISEBOL","CRÍQUETE","BADMINTON","SQUASH","BOLICHE","SINUCA","BILHAR","DARDOS","XADREZ","DAMAS","DOMINÓ","BARALHO","POKER","TRUCO","UNO","BURACO","PACIÊNCIA","SUDOKU","MEMÓRIA","BINGO","LUDO","TRILHA","AMARELINHA","CABRA","PEGADOR","QUEIMADA","BANDEIRINHA","CIRANDA","ELÁSTICO","CORDA","BAMBOLÊ","PIÃO","PIPA","PAPAGAIO","BILBOQUÊ","PETECA","GUDE","IOIÔ","GANGORRA","BALANÇO","ESCORREGADOR","FUTSAL","FUTEVÔLEI","FRESCOBOL","TACO","BETS","GOLEIRO","ZAGUEIRO","LATERAL","VOLANTE","MEIA","ATACANTE","PONTA","ARTILHEIRO","TÉCNICO","JUIZ","ÁRBITRO","TORCIDA","ESTÁDIO","QUADRA","CAMPO","PISCINA","PISTA","ARENA","GINÁSIO","TATAME","RINGUE","CESTA","TRAVE","REDE","BOLA","RAQUETE","BASTÃO","LUVA","CAPACETE","JOELHEIRA","CANELEIRA","CHUTEIRA","MAIÔ","TOUCA","ÓCULOS","PRANCHA","CAIAQUE","CANOAGEM","ARCO","FLECHA","ALVO","MEDALHA","OURO","PRATA","BRONZE","TROFÉU","TAÇA","PÓDIO","CAMPEÃO","VICE","VITÓRIA","EMPATE","DERROTA","GOL","PONTO","SET","GAME","RODADA","TURNO","FINAL","SEMIFINAL","TORNEIO","COPA","LIGA","CAMPEONATO","OLIMPÍADA","PARALIMPÍADA","RECORDE","CRONÔMETRO","APITO","CARTÃO","FALTA","PÊNALTI","ESCANTEIO","IMPEDIMENTO","DRIBLE","PASSE","CHUTE","CABECEIO","DEFESA","SAQUE","BLOQUEIO","CORTADA","MANCHETE","TOQUE","REBOTE","ENTERRADA","ARREMESSO","BANDEJA","FINTA","SPRINT","CHEGADA","LARGADA","REVEZAMENTO","TRIATLO","HIPISMO","PATINAÇÃO","PATINS","PATINETE","BICICLETA","RALI","AUTÓDROMO","KART","MOTOCROSS","PARAQUEDISMO","PARAPENTE","RAPEL","MERGULHO","BOCHA","MALHA","PELADA","BOBINHO","ESTÁTUA","MÍMICA","ADEDANHA","FORCA","DETETIVE","BATALHA","NAVAL","TABULEIRO","DADO","PEÃO","FICHA","CARTA","TRUNFO","CORINGA","CANASTRA","REI","DAMA","VALETE","XEQUE","ROQUE","TORRE","CAVALO","BISPO","RAINHA","JOGO","BRINQUEDO","RECREIO","LAZER","EQUIPE","TIME","CLUBE","CAMISA","NÚMERO","UNIFORME","AQUECIMENTO","TREINO","GINCANA","ESTAFETA","BUMERANGUE","CATAVENTO","LUTA","TAEKWONDO","MUAY","CAPOEIRA","CURLING","BIATLO","POLO","SUMÔ","AIKIDO","ALPINISMO","SLACKLINE","PIQUE","MANOBRA"]},{"id":"musica_artes","label":"Música, Ritmos e Artes","color":"#7B2CE0","bg":"#F4EDFF","icon":"music","words":["VIOLÃO","GUITARRA","BAIXO","PIANO","TECLADO","ÓRGÃO","ACORDEÃO","SANFONA","BATERIA","CAIXA","PRATO","TAMBOR","PANDEIRO","CUÍCA","ZABUMBA","TRIÂNGULO","BERIMBAU","CHOCALHO","GANZÁ","AGOGÔ","VIOLINO","VIOLA","VIOLONCELO","CONTRABAIXO","HARPA","FLAUTA","CLARINETE","OBOÉ","FAGOTE","SAXOFONE","TROMPETE","TROMBONE","TUBA","TROMPA","HARMÔNICA","GAITA","BANDOLIM","CAVAQUINHO","UKULELE","BANJO","SITAR","LIRA","TAMBORIM","SURDO","REPIQUE","ATABAQUE","CONGA","BONGÔ","TIMBAL","MARACA","CASTANHOLA","XILOFONE","MARIMBA","CRAVO","SINTETIZADOR","SAMBA","PAGODE","BOSSA","CHORO","FORRÓ","BAIÃO","XOTE","FREVO","MARACATU","AXÉ","SERTANEJO","FUNK","RAP","POP","ROCK","JAZZ","BLUES","REGGAE","SOUL","DISCO","ELETRÔNICA","CLÁSSICA","ÓPERA","TANGO","VALSA","BOLERO","RUMBA","SALSA","FADO","FLAMENCO","GOSPEL","PUNK","METAL","INDIE","COUNTRY","FOLK","SKA","MÚSICA","CANÇÃO","MELODIA","HARMONIA","RITMO","COMPASSO","TEMPO","NOTA","ACORDE","ESCALA","TOM","SEMITOM","SUSTENIDO","BEMOL","CLAVE","PAUTA","PARTITURA","CIFRA","LETRA","REFRÃO","VERSO","ESTROFE","SOLO","DUETO","TRIO","QUARTETO","BANDA","ORQUESTRA","CORAL","SINFONIA","CONCERTO","SONATA","MUSICAL","RECITAL","SHOW","FESTIVAL","PALCO","PLATEIA","CAMARIM","BASTIDOR","MICROFONE","AMPLIFICADOR","CABO","PALHETA","BAQUETA","ARCO","CORDA","TECLA","PEDAL","BATUTA","MAESTRO","CANTOR","VOCALISTA","SOPRANO","CONTRALTO","TENOR","BARÍTONO","COMPOSITOR","ARRANJADOR","PRODUTOR","GRAVADORA","ÁLBUM","FAIXA","VINIL","FITA","RÁDIO","PLAYLIST","FONE","SOM","VOLUME","AGUDO","GRAVE","MÉDIO","TIMBRE","ECO","SUSTAIN","ESTÉREO","MONO","DANÇA","BALÉ","SAPATEADO","CIRANDA","TEATRO","DRAMA","COMÉDIA","TRAGÉDIA","MONÓLOGO","DIÁLOGO","CENA","ATO","ROTEIRO","FIGURINO","CENÁRIO","MAQUIAGEM","CORTINA","RIBALTA","CINEMA","FILME","CÂMERA","LENTE","LUZ","SOMBRA","PINTURA","TELA","PINCEL","TINTA","AQUARELA","ÓLEO","ACRÍLICA","PASTEL","CARVÃO","LÁPIS","ESBOÇO","RETRATO","PAISAGEM","MURAL","GRAFITE","MOSAICO","ESCULTURA","ARGILA","MÁRMORE","BRONZE","GRAVURA","FOTOGRAFIA","COLAGEM","ORIGAMI","CERÂMICA","TAPEÇARIA","BORDADO","VITRAL","MUSEU","GALERIA","EXPOSIÇÃO","MOLDURA","ATELIER","ARTE","ARTISTA","OBRA","CRIATIVIDADE","COR","FORMA","TEXTURA","ESTATUETA","XILOGRAVURA","AFRESCO","CHARGE","TIRINHA","MANGÁ"]},{"id":"viagens_turismo","label":"Viagens, Transportes e Turismo","color":"#0088B8","bg":"#EAF8FE","icon":"plane","words":["AVIÃO","JATO","HELICÓPTERO","PLANADOR","BALÃO","NAVIO","CRUZEIRO","BARCO","LANCHA","IATE","BALSA","CANOA","JANGADA","VELEIRO","SUBMARINO","TREM","METRÔ","LOCOMOTIVA","BONDE","MONOTRILHO","ÔNIBUS","VAN","BARCA","CARRO","SEDAN","PERUA","PICAPE","JIPE","CAMINHÃO","CARRETA","MOTO","SCOOTER","BICICLETA","PATINETE","CHARRETE","CARROÇA","TELEFÉRICO","TÁXI","COCHE","AEROPORTO","PISTA","TORRE","HANGAR","EMBARQUE","DESEMBARQUE","PORTÃO","CONEXÃO","ESCALA","VOO","BAGAGEM","MALA","MOCHILA","BOLSA","FRASQUEIRA","SACOLA","PASSAPORTE","VISTO","DOCUMENTO","BILHETE","PASSAGEM","CARTÃO","SEGURO","VACINA","CÂMBIO","MOEDA","DÓLAR","EURO","REAL","LIBRA","PESO","IENE","MAPA","GUIA","BÚSSOLA","GPS","ROTEIRO","ITINERÁRIO","RESERVA","HOTEL","POUSADA","RESORT","HOSTEL","CHALÉ","CABANA","CAMPING","BARRACA","RECEPÇÃO","SUÍTE","QUARTO","VARANDA","PISCINA","CAFÉ","FRIGOBAR","TRAVESSEIRO","COFRE","ESTADIA","TURISMO","TURISTA","VIAJANTE","VIAJAR","PRAIA","MAR","OCEANO","ILHA","ARQUIPÉLAGO","ENSEADA","BAÍA","DUNA","COQUEIRO","FALÉSIA","MONTANHA","SERRA","VALE","CACHOEIRA","LAGO","LAGOA","RIO","RIACHO","CÂNION","CAVERNA","GRUTA","VULCÃO","DESERTO","FLORESTA","PARQUE","TRILHA","MIRANTE","FAROL","PONTE","TÚNEL","ESTRADA","RODOVIA","AVENIDA","RUA","PRAÇA","CENTRO","CATEDRAL","IGREJA","BASÍLICA","MOSTEIRO","CASTELO","PALÁCIO","FORTE","MUSEU","TEATRO","MONUMENTO","ESTÁTUA","FONTE","MERCADO","FEIRA","LOJA","SOUVENIR","LEMBRANÇA","POSTAL","FOTO","RETRATO","CÂMERA","BINÓCULO","ÓCULOS","PROTETOR","BONÉ","CHAPÉU","TOALHA","CANGA","CHINELO","SANDÁLIA","TÊNIS","CASACO","CACHECOL","LUVA","BOTA","CHUVA","ESTOJO","ADAPTADOR","CARREGADOR","TOMADA","BATERIA","FÉRIAS","FERIADO","PASSEIO","EXCURSÃO","SAFÁRI","MOCHILÃO","INTERCÂMBIO","AVENTURA","DESCOBERTA","CULTURA","HISTÓRIA","GASTRONOMIA","HORIZONTE","PARTIDA","CHEGADA","DESTINO","VOLTA","SAUDADE","DIÁRIO","ALFÂNDEGA","BILHETERIA","RODOVIÁRIA","ESTAÇÃO","PORTO","MARINA","PÍER","TRAPICHE","PASSARELA","VIADUTO","PEDÁGIO","COMBOIO","CARAVANA","TRÂNSITO","SEMÁFORO","PLACA","ROTATÓRIA","ACAMPAMENTO","FOGUEIRA","SACO","REDE","LANTERNA","CANTIL","HOSPEDAGEM","DIÁRIA","PENSÃO","ALBERGUE","FAZENDA","SÍTIO","CAMPO","MERGULHO","BUGGY","ESCUNA","CATAMARÃ","FUNICULAR","BONDINHO","GÔNDOLA","BARQUEIRO","CAIS","GUICHÊ","EMBARCAR","VOLTAR","BAGAGEIRO","VAGAR"]},{"id":"natureza_geografia","label":"Natureza, Clima e Geografia","color":"#256B4B","bg":"#EBF7F1","icon":"mountain","words":["SOL","LUA","ESTRELA","NUVEM","CHUVA","GAROA","TEMPORAL","TEMPESTADE","TROVÃO","RAIO","RELÂMPAGO","VENTO","BRISA","VENDAVAL","FURACÃO","TORNADO","CICLONE","TUFÃO","NEVE","GRANIZO","GEADA","ORVALHO","NEBLINA","NEVOEIRO","CERRAÇÃO","ÍRIS","CALOR","FRIO","UMIDADE","SECA","ESTIAGEM","ENCHENTE","ALAGAMENTO","CHEIA","VAZANTE","MARÉ","ONDA","TSUNAMI","CORRENTE","ÁGUA","FONTE","NASCENTE","FOZ","DELTA","RIO","RIACHO","CÓRREGO","RIBEIRÃO","AFLUENTE","BACIA","LAGO","LAGOA","REPRESA","AÇUDE","PÂNTANO","BREJO","MANGUE","MAR","OCEANO","COSTA","LITORAL","PRAIA","AREIA","CASCALHO","PEDRA","ROCHA","SEIXO","CRISTAL","MINERAL","MINÉRIO","TERRA","SOLO","ARGILA","BARRO","LAMA","HÚMUS","POEIRA","POÇO","LENÇOL","MONTANHA","SERRA","CORDILHEIRA","PICO","CUME","ENCOSTA","VALE","PLANÍCIE","PLANALTO","DEPRESSÃO","CHAPADA","MESA","COLINA","MORRO","COXILHA","DUNA","PENHASCO","FALÉSIA","ABISMO","DESFILADEIRO","CÂNION","CAVERNA","GRUTA","FENDA","VULCÃO","CRATERA","LAVA","MAGMA","CINZA","TERREMOTO","TREMOR","CONTINENTE","PAÍS","ESTADO","REGIÃO","ILHA","ARQUIPÉLAGO","PENÍNSULA","ISTMO","CABO","GOLFO","BAÍA","ENSEADA","CANAL","ESTREITO","FUSO","EQUADOR","TRÓPICO","MERIDIANO","PARALELO","LATITUDE","LONGITUDE","NORTE","SUL","LESTE","OESTE","NORDESTE","SUDESTE","NOROESTE","SUDOESTE","FLORESTA","MATA","BOSQUE","SELVA","CERRADO","CAATINGA","PAMPA","PANTANAL","AMAZÔNIA","TUNDRA","TAIGA","SAVANA","ESTEPE","DESERTO","OÁSIS","BIOMA","FLORA","FAUNA","ECOSSISTEMA","HABITAT","PRIMAVERA","VERÃO","OUTONO","INVERNO","ESTAÇÃO","CLIMA","TEMPO","ATMOSFERA","OZÔNIO","OXIGÊNIO","CARBONO","ENERGIA","SOLAR","SUSTENTÁVEL","RECICLAGEM","CONSERVAÇÃO","NATUREZA","PRESERVAÇÃO","ÁRVORE","TRONCO","GALHO","RAIZ","FOLHA","FLOR","FRUTO","SEMENTE","MUSGO","LÍQUEN","SAMAMBAIA","CIPÓ","GRAMA","RELVA","SEIVA","RESINA","MADEIRA","FÓSSIL","QUARTZO","GRANITO","BASALTO","MÁRMORE","CALCÁRIO","ARENITO","OURO","PRATA","FERRO","COBRE","ALUMÍNIO","ZINCO","PETRÓLEO","CARVÃO","GELO","GELEIRA","ICEBERG","FIORDE","CORAL","RECIFE","ATOL","ESTALACTITE","CACHOEIRA","CASCATA","CATARATA","CORREDEIRA","POÇA","BRUMA","ALVORADA","CREPÚSCULO","AURORA","HORIZONTE","TRILHA","PRADARIA","CHARCO","VEREDA","SERTÃO","AGRESTE","CHAPADÃO","VENTANIA","CHUVADA","ESTIO","BORRASCA","MAROLA"]},{"id":"espaco_ciencia","label":"Espaço, Astronomia e Ciência","color":"#4338CA","bg":"#F0F0FF","icon":"rocket","words":["SOL","LUA","MERCÚRIO","VÊNUS","TERRA","MARTE","JÚPITER","SATURNO","URANO","NETUNO","PLUTÃO","PLANETA","ESTRELA","CONSTELAÇÃO","GALÁXIA","NEBULOSA","COMETA","METEORO","METEORITO","ASTEROIDE","SATÉLITE","ÓRBITA","ECLIPSE","FASES","SOLSTÍCIO","EQUINÓCIO","GRAVIDADE","VÁCUO","COSMOS","UNIVERSO","ESPAÇO","ZODÍACO","BÓSON","PULSAR","QUASAR","BURACO","SUPERNOVA","ANÃ","GIGANTE","FOGUETE","NAVE","CÁPSULA","SONDA","ROVER","TELESCÓPIO","LUNETA","BINÓCULO","OBSERVATÓRIO","PLANETÁRIO","ASTRONAUTA","TRAJE","CAPACETE","OXIGÊNIO","LANÇAMENTO","CONTAGEM","BASE","ESTAÇÃO","ANTENA","RADAR","CIÊNCIA","MÉTODO","HIPÓTESE","TEORIA","LEI","EXPERIMENTO","LABORATÓRIO","MICROSCÓPIO","LUPA","TUBO","ENSAIO","PIPETA","PROVETA","BÉQUER","FUNIL","BALANÇA","TERMÔMETRO","BÚSSOLA","ÍMÃ","PRISMA","ÁTOMO","MOLÉCULA","ELEMENTO","COMPOSTO","MISTURA","PRÓTON","NÊUTRON","ELÉTRON","NÚCLEO","ÍON","FÓTON","QUARK","MATÉRIA","MASSA","VOLUME","DENSIDADE","SÓLIDO","LÍQUIDO","GASOSO","PLASMA","ENERGIA","FORÇA","PESO","ATRITO","INÉRCIA","VELOCIDADE","ACELERAÇÃO","IMPULSO","PRESSÃO","TRABALHO","POTÊNCIA","CALOR","FRIO","FUSÃO","EBULIÇÃO","CONDENSAÇÃO","SUBLIMAÇÃO","REAÇÃO","CATALISADOR","ÁCIDO","SAL","ÓXIDO","CARBONO","HIDROGÊNIO","NITROGÊNIO","HÉLIO","NEÔNIO","ARGÔNIO","FERRO","OURO","PRATA","COBRE","ZINCO","CHUMBO","SILÍCIO","FÓSFORO","ENXOFRE","CLORO","SÓDIO","POTÁSSIO","CÁLCIO","MAGNÉSIO","ALUMÍNIO","URÂNIO","RÁDIO","TITÂNIO","PLATINA","IODO","FLÚOR","BORO","LUZ","SOM","ONDA","FREQUÊNCIA","ESPECTRO","COR","LASER","ESPELHO","LENTE","REFRAÇÃO","REFLEXÃO","DIFRAÇÃO","ELETRICIDADE","CORRENTE","TENSÃO","CIRCUITO","CARGA","ELÉTRICA","VOLT","WATT","AMPERE","OHM","JOULE","NEWTON","KELVIN","PASCAL","CÉLULA","GENE","DNA","RNA","PROTEÍNA","ENZIMA","MITOSE","MEIOSE","EVOLUÇÃO","ESPÉCIE","FÓSSIL","BACILO","VÍRUS","FUNGO","ALGA","FOTOSSÍNTESE","CLOROFILA","OSMOSE","DIFUSÃO","NÚMERO","EQUAÇÃO","SOMA","FRAÇÃO","RAIZ","VETOR","MATRIZ","SENO","COSSENO","ÂNGULO","CÍRCULO","TRIÂNGULO","QUADRADO","ESFERA","CUBO","CONE","CILINDRO","PIRÂMIDE","ROTAÇÃO","TRANSLAÇÃO","ZÊNITE","AZIMUTE","MAGNITUDE","PARALAXE","ESTELAR","BÓLIDO","HALO","CORONA","AURORA","MAGNETISMO","RADIAÇÃO","FISSÃO","ISÓTOPO","ORBITAL","ELIPSE","QUARTZO","VIDRARIA","BALÃO","PINÇA","CADINHO","FILTRO","PENEIRA","CENTRÍFUGA","REAGENTE","COBALTO","NÍQUEL"]},{"id":"casa_cotidiano","label":"Casa, Móveis e Cotidiano","color":"#EA7C00","bg":"#FFF5E8","icon":"home","words":["CASA","APARTAMENTO","SOBRADO","CHALÉ","SALA","QUARTO","COZINHA","BANHEIRO","COPA","VARANDA","SACADA","TERRAÇO","QUINTAL","JARDIM","GARAGEM","PORÃO","SÓTÃO","CORREDOR","HALL","DESPENSA","LAVANDERIA","ESCRITÓRIO","TELHADO","TELHA","CALHA","CHAMINÉ","PAREDE","MURO","TETO","FORRO","PISO","ASSOALHO","AZULEJO","CERÂMICA","PORTA","MAÇANETA","FECHADURA","CHAVE","JANELA","VIDRO","CORTINA","PERSIANA","PORTÃO","CAMPAINHA","TOMADA","INTERRUPTOR","FIO","LÂMPADA","LUSTRE","ABAJUR","LUMINÁRIA","VENTILADOR","AQUECEDOR","SOFÁ","POLTRONA","CADEIRA","BANQUETA","BANCO","MESA","ESTANTE","PRATELEIRA","RACK","APARADOR","ARMÁRIO","ROUPEIRO","CÔMODA","CAMA","BELICHE","BERÇO","COLCHÃO","TRAVESSEIRO","ALMOFADA","LENÇOL","FRONHA","COBERTOR","EDREDOM","COLCHA","TAPETE","ESPELHO","QUADRO","RELÓGIO","VASO","CORTINADO","PIA","TORNEIRA","RALO","CHUVEIRO","DUCHA","BANHEIRA","BOX","TOALHA","ROUPÃO","SABONETE","ESCOVA","PENTE","SECADOR","LAVABO","BALDE","BACIA","VASSOURA","RODO","ESPONJA","PANO","FLANELA","ESCOVÃO","SABÃO","DETERGENTE","DESINFETANTE","AMACIANTE","ALVEJANTE","LIXEIRA","LIXO","VARAL","PRENDEDOR","CABIDE","FERRO","TÁBUA","ASPIRADOR","GELADEIRA","FREEZER","FOGÃO","FORNO","GRILL","COIFA","EXAUSTOR","TORRADEIRA","CAFETEIRA","CHALEIRA","BATEDEIRA","PANELA","FRIGIDEIRA","ASSADEIRA","GARFO","FACA","COLHER","CONCHA","PRATO","COPO","XÍCARA","CANECA","TIGELA","JARRA","GARRAFA","BANDEJA","RALADOR","PENEIRA","ABRIDOR","TESOURA","FITA","COLA","PREGO","PARAFUSO","PORCA","ARRUELA","MARTELO","ALICATE","SERROTE","BROCA","FURADEIRA","TRENA","NÍVEL","PINCEL","ROLO","TINTA","LIXA","ESCADA","MANGUEIRA","REGADOR","TELEVISÃO","CONTROLE","RÁDIO","TELEFONE","CELULAR","COMPUTADOR","ROTEADOR","CARREGADOR","PILHA","LANTERNA","VELA","FÓSFORO","ISQUEIRO","CADEADO","COFRE","CORREIO","CAPACHO","ESCORREDOR","POTE","RECIPIENTE","LATA","SACO","SACOLA","CARTEIRA","MOCHILA","CHAVEIRO","ÓCULOS","CANETA","PAPEL","CADERNO","CALENDÁRIO","AGENDA","ÁLBUM","RETRATO","ENFEITE","ESTÁTUA","SINO","ALMOFADÃO","ESCRIVANINHA","PUFE","BAÚ","MALA","CABIDEIRO","SAPATEIRA","CRISTALEIRA","ADEGA","CHURRASQUEIRA","OMBRELONE","REDE","GAIOLA","AQUÁRIO","DIVÃ"]},{"id":"escola_conhecimento","label":"Escola, Livros e Conhecimento","color":"#5A5CCF","bg":"#F1F1FF","icon":"book","words":["ESCOLA","COLÉGIO","FACULDADE","UNIVERSIDADE","CRECHE","SALA","AULA","QUADRO","LOUSA","GIZ","APAGADOR","PINCEL","CARTEIRA","CADEIRA","MESA","CADERNO","LIVRO","APOSTILA","DICIONÁRIO","ENCICLOPÉDIA","ATLAS","GLOBO","MAPA","REVISTA","JORNAL","GIBI","QUADRINHO","POEMA","POESIA","CONTO","FÁBULA","CRÔNICA","ROMANCE","NOVELA","BIOGRAFIA","REDAÇÃO","TEXTO","PARÁGRAFO","FRASE","PALAVRA","SÍLABA","LETRA","VOGAL","CONSOANTE","ALFABETO","ACENTO","VÍRGULA","PONTO","ASPAS","PARÊNTESE","VERBO","SUBSTANTIVO","ADJETIVO","PRONOME","ADVÉRBIO","SUJEITO","PREDICADO","GRAMÁTICA","ORTOGRAFIA","LEITURA","ESCRITA","CALIGRAFIA","ESTUDO","DEVER","TAREFA","LIÇÃO","TRABALHO","PESQUISA","PROJETO","SEMINÁRIO","PALESTRA","PROVA","TESTE","EXAME","NOTA","MÉDIA","BOLETIM","DIPLOMA","CERTIFICADO","MEDALHA","ALUNO","ESTUDANTE","COLEGA","AMIGO","PROFESSOR","MESTRE","TUTOR","DIRETOR","COORDENADOR","INSPETOR","MERENDA","RECREIO","INTERVALO","PÁTIO","QUADRA","BIBLIOTECA","LABORATÓRIO","AUDITÓRIO","SECRETARIA","CANTINA","LÁPIS","LAPISEIRA","BORRACHA","APONTADOR","CANETA","MARCADOR","RÉGUA","ESQUADRO","COMPASSO","TRANSFERIDOR","TESOURA","COLA","FITA","ESTOJO","MOCHILA","LANCHEIRA","AGENDA","PASTA","CLIPE","GRAMPO","GRAMPEADOR","PERFURADOR","PAPEL","FOLHA","SULFITE","CARTOLINA","FELTRO","TINTA","AQUARELA","GUACHE","MASSA","PALETA","MATEMÁTICA","PORTUGUÊS","HISTÓRIA","GEOGRAFIA","CIÊNCIAS","BIOLOGIA","FÍSICA","QUÍMICA","INGLÊS","ESPANHOL","ARTES","MÚSICA","FILOSOFIA","SOCIOLOGIA","ÉTICA","INFORMÁTICA","ROBÓTICA","EDUCAÇÃO","SOMA","SUBTRAÇÃO","MULTIPLICAÇÃO","DIVISÃO","FRAÇÃO","DECIMAL","PORCENTAGEM","EQUAÇÃO","GEOMETRIA","ÁLGEBRA","ÂNGULO","RETA","CURVA","PLANO","TRIÂNGULO","QUADRADO","RETÂNGULO","LOSANGO","TRAPÉZIO","CÍRCULO","ELIPSE","ESFERA","CUBO","CONE","CILINDRO","PIRÂMIDE","VOLUME","ÁREA","PERÍMETRO","MEDIDA","NÚMERO","ZERO","DOBRO","TRIPLO","DEZENA","CENTENA","MILHAR","MILHÃO","SÉCULO","DÉCADA","ANO","MÊS","SEMANA","DIA","HORA","MINUTO","SEGUNDO","SABER","IDEIA","MENTE","MEMÓRIA","FOCO","ATENÇÃO","CURIOSIDADE","PERGUNTA","RESPOSTA","DÚVIDA","SOLUÇÃO","LÓGICA","RAZÃO","CULTURA","IDIOMA","CAPÍTULO","PÁGINA","ÍNDICE","SUMÁRIO","PREFÁCIO","CAPA","LOMBADA","ESTANTE","PRATELEIRA","ACERVO","EMPRÉSTIMO","DEVOLUÇÃO","SILÊNCIO","CONCENTRAÇÃO","ESFORÇO","TALENTO","DISCIPLINA","RESPEITO","UNIÃO","AMIZADE","FUTURO","ÁBACO","CANETÃO","FICHÁRIO","CADERNETA","TESE","ARTIGO","RESUMO"]},{"id":"tecnologia_digital","label":"Tecnologia e Mundo Digital","color":"#029CC2","bg":"#EBF9FC","icon":"cpu","words":["COMPUTADOR","NOTEBOOK","LAPTOP","TABLET","SMARTPHONE","CELULAR","MONITOR","TELA","TECLADO","MOUSE","TOUCHPAD","WEBCAM","MICROFONE","FONE","HEADSET","CAIXA","IMPRESSORA","SCANNER","PROJETOR","ROTEADOR","MODEM","CABO","PLUGUE","ADAPTADOR","CARREGADOR","BATERIA","FONTE","GABINETE","PLACA","PROCESSADOR","MEMÓRIA","DISCO","DRIVE","PENDRIVE","CARTÃO","CHIP","SENSOR","CÂMERA","DRONE","ROBÔ","INTERNET","REDE","CONEXÃO","BLUETOOTH","SINAL","ANTENA","SATÉLITE","FIBRA","SERVIDOR","NUVEM","BACKUP","DADOS","ARQUIVO","PASTA","DOCUMENTO","PLANILHA","SLIDE","VÍDEO","ÁUDIO","FOTO","IMAGEM","PIXEL","RESOLUÇÃO","BRILHO","CONTRASTE","COR","ÍCONE","BOTÃO","MENU","JANELA","ABA","NAVEGADOR","SITE","PÁGINA","LINK","DOMÍNIO","ENDEREÇO","DIÁRIO","FÓRUM","PORTAL","BUSCA","PESQUISA","FILTRO","LOGIN","SENHA","CONTA","PERFIL","USUÁRIO","AVATAR","NOME","EMAIL","MENSAGEM","CHAT","GRUPO","CANAL","FEED","POST","STORY","CURTIDA","COMENTÁRIO","COMPARTILHAR","NOTIFICAÇÃO","ALERTA","SOM","ALARME","TIMER","AGENDA","MAPA","GPS","ROTA","TRÂNSITO","CLIMA","NOTÍCIA","APP","APLICATIVO","LOJA","DOWNLOAD","UPLOAD","ATUALIZAÇÃO","VERSÃO","LICENÇA","SISTEMA","PROGRAMA","SOFTWARE","HARDWARE","CÓDIGO","SCRIPT","ALGORITMO","LÓGICA","VARIÁVEL","FUNÇÃO","CLASSE","LOOP","BANCO","QUERY","BUG","TESTE","CORREÇÃO","SEGURANÇA","FIREWALL","ANTIVÍRUS","CRIPTOGRAFIA","TOKEN","BIOMETRIA","DIGITAL","FACIAL","PRIVACIDADE","COOKIE","SPAM","PHISHING","VÍRUS","MALWARE","HACKER","DEFESA","CÓPIA","SINCRONIA","STREAMING","LIVE","PODCAST","PLAYLIST","RÁDIO","JOGO","GAME","CONSOLE","CONTROLE","JOYSTICK","FLIPERAMA","FASE","MISSÃO","PONTOS","RANKING","REALIDADE","VIRTUAL","SIMULADOR","INTELIGÊNCIA","CHATBOT","PROMPT","MODELO","NEURAL","VOZ","TEXTO","TRADUTOR","LEITOR","IMPRESSÃO","LASER","ÓPTICO","ANALÓGICO","BINÁRIO","BIT","BYTE","MEGA","GIGA","TERA","HERTZ","VOLT","AMPERE","WATT","LED","OLED","LCD","HDMI","CONECTOR","NFC","ETIQUETA","ETHERNET","PROXY","CACHE","BUFFER","STREAM","SOCKET","PATCH","BETA","ALFA","COMPILAR","TERMINAL","VETOR","QUADRO","CODEC","FORMATO","COMPACTAR","PILHA","FILA","CHAVE","CERTIFICADO","PROTOCOLO","PACOTE","PORTA","SUBREDE","CLIENTE","PAINEL","GRÁFICO","TABELA","NAVEGAR","DIGITAR","CLICAR","SALVAR","BAIXAR","ENVIAR","CONECTAR","INSTALAR"]},{"id":"cidades_paises","label":"Cidades, Estados e Países","color":"#DC6243","bg":"#FFF2EE","icon":"globe","words":["BRASIL","ARGENTINA","URUGUAI","PARAGUAI","CHILE","BOLÍVIA","PERU","EQUADOR","COLÔMBIA","VENEZUELA","GUIANA","SURINAME","MÉXICO","CANADÁ","CUBA","JAMAICA","PANAMÁ","HAITI","BAHAMAS","BARBADOS","PORTUGAL","ESPANHA","FRANÇA","ITÁLIA","ALEMANHA","INGLATERRA","IRLANDA","ESCÓCIA","BÉLGICA","HOLANDA","SUÍÇA","ÁUSTRIA","POLÔNIA","RÚSSIA","UCRÂNIA","GRÉCIA","TURQUIA","SUÉCIA","NORUEGA","FINLÂNDIA","DINAMARCA","ISLÂNDIA","HUNGRIA","ROMÊNIA","CROÁCIA","SÉRVIA","BULGÁRIA","EGITO","MARROCOS","TUNÍSIA","NIGÉRIA","ANGOLA","MOÇAMBIQUE","QUÊNIA","TANZÂNIA","ETIÓPIA","GANA","SENEGAL","ARGÉLIA","CAMARÕES","JAPÃO","CHINA","COREIA","ÍNDIA","TAILÂNDIA","VIETNÃ","INDONÉSIA","FILIPINAS","MALÁSIA","SINGAPURA","NEPAL","PAQUISTÃO","IRÃ","IRAQUE","ISRAEL","JORDÂNIA","LÍBANO","SÍRIA","ARÁBIA","CATAR","AUSTRÁLIA","TASMÂNIA","ZELÂNDIA","FIJI","SAMOA","TAITI","ACRE","ALAGOAS","AMAPÁ","AMAZONAS","BAHIA","CEARÁ","GOIÁS","MARANHÃO","PARAÍBA","PARANÁ","PERNAMBUCO","PIAUÍ","RORAIMA","RONDÔNIA","SERGIPE","TOCANTINS","BRASÍLIA","BAURU","MACAÉ","BÚZIOS","SALVADOR","FORTALEZA","RECIFE","NATAL","MACEIÓ","ARACAJU","TERESINA","BELÉM","MANAUS","PALMAS","GOIÂNIA","CUIABÁ","VITÓRIA","CURITIBA","JOINVILLE","BLUMENAU","FLORIANÓPOLIS","LONDRINA","MARINGÁ","CAMPINAS","SANTOS","RIBEIRÃO","SOROCABA","UBERABA","UBERLÂNDIA","POÇOS","NITERÓI","PETRÓPOLIS","OLINDA","CARUARU","PETROLINA","SOBRAL","QUIXADÁ","JUAZEIRO","CRATO","MOSSORÓ","ILHÉUS","GRAMADO","CANELA","PELOTAS","CAXIAS","LISBOA","PORTO","COIMBRA","MADRI","SEVILHA","PARIS","LYON","MARSELHA","ROMA","MILÃO","VENEZA","FLORENÇA","NÁPOLES","BERLIM","MUNIQUE","HAMBURGO","LONDRES","OXFORD","DUBLIN","BRUXELAS","AMSTERDÃ","GENEBRA","ZURIQUE","VIENA","PRAGA","VARSÓVIA","ATENAS","CAIRO","TÓQUIO","QUIOTO","OSAKA","PEQUIM","XANGAI","SEUL","DÉLHI","BOMBAIM","BANGKOK","SYDNEY","MIAMI","BOSTON","CHICAGO","SEATTLE","DENVER","DALLAS","CANCÚN","LIMA","CUSCO","QUITO","BOGOTÁ","SANTIAGO","MENDOZA","CÓRDOBA","ROSÁRIO","BARILOCHE","MONTEVIDÉU","HAVANA","TORONTO","OTTAWA","MONTREAL","VANCOUVER","AMÉRICA","EUROPA","ÁSIA","ÁFRICA","OCEANIA","ANTÁRTIDA","PLANETA","NAÇÃO","CAPITAL","FRONTEIRA","ESTADO","CIDADE"]},{"id":"flores_plantas","label":"Flores, Plantas e Jardim","color":"#2E9E6B","bg":"#EDFAF3","icon":"flower","words":["ROSA","MARGARIDA","GIRASSOL","TULIPA","ORQUÍDEA","LÍRIO","VIOLETA","CRAVO","DÁLIA","AZALEIA","HORTÊNSIA","JASMIM","LAVANDA","ALFAZEMA","CAMÉLIA","GARDÊNIA","MAGNÓLIA","HIBISCO","BEGÔNIA","GERÂNIO","PETÚNIA","CRAVINA","GÉRBERA","ANTÚRIO","BROMÉLIA","LÓTUS","NENÚFAR","PAPIRO","ÍRIS","NARCISO","JACINTO","PRÍMULA","CALÊNDULA","ZÍNIA","COSMOS","ASTER","FLOR","BOTÃO","PÉTALA","SÉPALA","CAULE","TALO","HASTE","ESPINHO","FOLHA","RAMO","GALHO","TRONCO","RAIZ","BULBO","RIZOMA","SEMENTE","MUDA","BROTO","PÓLEN","NÉCTAR","FRUTO","CASCA","SEIVA","IPÊ","BONSAI","JACARANDÁ","PAINEIRA","FLAMBOYANT","QUARESMEIRA","MANACÁ","BUGANVÍLIA","PRIMAVERA","SIBIPIRUNA","ANGICO","AROEIRA","CEDRO","MOGNO","PEROBA","CARVALHO","BORDO","SALGUEIRO","BÉTULA","PINHEIRO","ARAUCÁRIA","CIPRESTE","TUIA","OLIVEIRA","PALMEIRA","COQUEIRO","DENDEZEIRO","BURITI","CARNAÚBA","BAOBÁ","FIGUEIRA","MANGUEIRA","CAJUEIRO","GOIABEIRA","BANANEIRA","LARANJEIRA","LIMOEIRO","ABACATEIRO","VIDEIRA","SAMAMBAIA","AVENCA","XAXIM","MUSGO","LÍQUEN","HERA","JIBOIA","COSTELA","CACTO","SUCULENTA","BABOSA","AGAVE","ESPADA","ZAMIOCULCA","BAMBU","JUNCO","TABOA","CANA","ALECRIM","MANJERICÃO","HORTELÃ","MENTA","SALSA","CEBOLINHA","COENTRO","TOMILHO","ORÉGANO","SÁLVIA","LOURO","CAMOMILA","ERVA","DOCE","CIDREIRA","BOLDO","ARNICA","MALVA","CAPIM","GRAMA","TREVO","URZE","TOJO","PAPOULA","CRISÂNTEMO","AMARÍLIS","GLADÍOLO","FRÉSIA","PEÔNIA","RANÚNCULO","ALSTROEMÉRIA","ANÊMONA","LISIANTHUS","VERBENA","LANTANA","JARDIM","HORTA","POMAR","ESTUFA","CANTEIRO","GRAMADO","VASO","CACHEPÔ","FLOREIRA","TERRA","ADUBO","HÚMUS","COMPOSTO","REGA","ÁGUA","SOL","SOMBRA","CLOROFILA","PODA","TESOURA","RASTELO","ENXADA","REGADOR","PULVERIZADOR","LUVA","SEMENTEIRA","SUBSTRATO","DRENAGEM","PEDRISCO","CASCALHO","COBERTURA","FLORA","BOTÂNICA","VERDE","NATUREZA","PERFUME","COR","VIDA","ORQUIDÁRIO","VIVEIRO","PERGOLADO","ARBUSTO","TREPADEIRA","GRAMÍNEA","CERCA","ESPÉCIME","GERMINAR","BROTAR","FLORESCER","POLINIZAR","REGAR","ADUBAR","PLANTAR","SEMEAR","COLHER","PODAR","TRANSPLANTE","ESTACA","ENXERTO","ALPORQUIA","RAIZAME","COPA","FOLHAGEM","FRONDOSO","SILVESTRE","PERENE","MIMOSA","ANGÉLICA"]},{"id":"roupas_moda","label":"Roupas, Moda e Acessórios","color":"#E01B78","bg":"#FFF0F7","icon":"shirt","words":["CAMISA","CAMISETA","REGATA","BLUSA","TOP","TÚNICA","POLO","SUÉTER","CASACO","JAQUETA","BLAZER","PALETÓ","COLETE","CARDIGÃ","SOBRETUDO","CAPA","PONCHO","MOLETOM","AGASALHO","CALÇA","JEANS","LEGGING","JOGGER","SARJA","BERMUDA","SHORT","SAIA","VESTIDO","MACACÃO","JARDINEIRA","PIJAMA","CAMISOLA","ROUPÃO","BIQUÍNI","MAIÔ","SUNGA","BODY","CUECA","CALCINHA","SUTIÃ","MEIA","COLLANT","LINGERIE","TERNO","SMOKING","FRAQUE","AVENTAL","UNIFORME","FANTASIA","GALA","CAPOTE","ESTOLA","XALE","CACHECOL","LENÇO","ECHARPE","GRAVATA","BORBOLETA","CINTO","SUSPENSÓRIO","CHAPÉU","BONÉ","BOINA","GORRO","TOUCA","VISEIRA","TIARA","FAIXA","BANDANA","TURBANTE","VÉU","LUVA","MITENE","POLAINA","SAPATO","TÊNIS","BOTA","BOTINA","COTURNO","SANDÁLIA","CHINELO","RASTEIRA","TAMANCO","SCARPIN","SAPATILHA","MOCASSIM","MULE","OXFORD","GALOCHA","PANTUFA","SALTO","CADARÇO","PALMILHA","SOLA","ZÍPER","BOTÃO","COLCHETE","VELCRO","FIVELA","ILHÓS","BOLSO","GOLA","COLARINHO","MANGA","PUNHO","BARRA","DECOTE","ALÇA","BABADO","PREGA","DRAPEADO","RENDA","LAÇO","CÓS","COSTURA","BAINHA","TECIDO","ALGODÃO","LINHO","SEDA","CETIM","VELUDO","COURO","CAMURÇA","BRIM","FLANELA","MALHA","TRICÔ","CROCHÊ","TULE","ORGANZA","CHIFFON","VISCOSE","POLIÉSTER","NYLON","ELASTANO","NEOPRENE","FELTRO","LISTRADO","XADREZ","FLORAL","POÁ","LISO","ESTAMPADO","CAMUFLADO","NEON","PASTEL","CLARO","ESCURO","FOSCO","BRILHO","METALIZADO","BOLSA","CARTEIRA","MOCHILA","POCHETE","FRASQUEIRA","MALA","SACOLA","RELÓGIO","ANEL","ALIANÇA","BRINCO","ARGOLA","COLAR","GARGANTILHA","PULSEIRA","BRACELETE","TORNOZELEIRA","BROCHE","ALFINETE","ÓCULOS","ARMAÇÃO","LENTE","LEQUE","MODA","ESTILO","TENDÊNCIA","TRAJE","VISUAL","VITRINE","MANEQUIM","CABIDE","LOJA","ATELIÊ","ALFAIATE","MOLDE","AGULHA","LINHA","DEDAL","TESOURA","TECELAGEM","PASSARELA","DESFILE","COLEÇÃO","ESTAÇÃO","COR","TOM","CAIMENTO","SILHUETA","PESPONTO","VIÉS","ELÁSTICO","PASSANTE","CASEADO","FECHO","PRESILHA","ARREMATE","PATCHWORK","BORDADO","ESTAMPA","APLIQUE","LANTEJOULA","PAETÊ","MIÇANGA","FRANJA","PLUMA","STRASS","PÉROLA","PINGENTE"]},{"id":"festas_folclore","label":"Festas, Cultura e Folclore","color":"#C92A2A","bg":"#FFF1F1","icon":"party","words":["FESTA","COMEMORAÇÃO","ANIVERSÁRIO","CASAMENTO","BATIZADO","FORMATURA","CARNAVAL","BLOCO","DESFILE","FANTASIA","MÁSCARA","CONFETE","SERPENTINA","MARCHINHA","SAMBA","ESCOLA","ALEGORIA","RAINHA","REI","MOMO","JUNINA","QUADRILHA","ARRAIÁ","FOGUEIRA","BANDEIRINHA","BALÃO","CHAPÉU","PALHA","XADREZ","NOIVA","NOIVO","PADRE","CASÓRIO","QUENTÃO","VINHO","QUENTE","CANJICA","PAMONHA","MILHO","PIPOCA","PAÇOCA","COCADA","CUSCUZ","MAÇÃ","CORREIO","ELEGANTE","PESCARIA","ARGOLA","BARRACA","SANFONA","ZABUMBA","TRIÂNGULO","FORRÓ","ARRASTA","NATAL","ÁRVORE","PINHEIRO","BOLAS","PISCA","GUIRLANDA","ESTRELA","ANJO","SINO","PRESÉPIO","MANJEDOURA","PAPAI","GORRO","RENA","TRENÓ","DUENDE","PRESENTE","EMBRULHO","LAÇO","CEIA","PERU","TENDER","PANETONE","CHOCOTONE","RABANADA","NEVE","PÁSCOA","OVO","CHOCOLATE","COELHO","CESTA","COLOMBA","RÉVEILLON","VIRADA","FOGOS","ESTOURO","CHAMPANHE","BRINDE","DESEJO","BRANCO","PAZ","ESPERANÇA","LUZ","FOLCLORE","LENDA","MITO","SACI","CACHIMBO","CURUPIRA","BOITATÁ","BOTO","MAGIA","ROSA","IARA","CUCA","LOBISOMEM","MULA","FOLIA","NEGRINHO","PASTOREIO","LAGO","NINFA","MAPINGUARI","CAIPORA","MATINTA","FESTEJO","MESTRE","BOI","FREVO","MARACATU","CIRANDA","CARIMBÓ","LUNDU","CATIRA","FANDANGO","CONGADA","CAPOEIRA","BERIMBAU","JONGO","REISADO","PASTORIL","BONECO","OLINDA","TRIO","BOLO","VELA","PARABÉNS","BRIGADEIRO","BEIJINHO","BEXIGA","LEMBRANCINHA","CONVITE","CONVIDADO","ANFITRIÃO","MÚSICA","PISTA","DANÇA","ALEGRIA","RISADA","ABRAÇO","FOTO","SURPRESA","TRADIÇÃO","CULTURA","RAIZ","POVO","CRENÇA","RITO","HISTÓRIA","MEMÓRIA","FAMÍLIA","ENCONTRO","SORRISO","UNIÃO","CARINHO","CELEBRAÇÃO","TAMBOR","CANTO","BANDEIRA","ESTANDARTE","CORTEJO","PASSISTA","ALVORADA","NOVENA","PROCISSÃO","ROMARIA","QUERMESSE","BINGO","RIFA","TIRO","BOCA","PALHAÇO","ARGOLINHA","RIMA","SEBO","AMOR","FARTURA","MESA","DOCE","SALGADO","VIOLA","REPENTE","CORDEL","XILOGRAVURA","EMBOLADA","VIOLEIRO","CANTADOR","BAILADO","FOLIÃO","FANTASIADO","GLITTER","PURPURINA","BAILE","MARCHA","HINO","PALMAS","BRINQUEDO","BRINCADEIRA","FOGUETÓRIO","LAMPIÃO","RODA","GARRAFA","CÂNTICO","VERSO","TERNO","BATUQUE"]},{"id":"sentimentos_valores","label":"Sentimentos, Valores e Qualidades","color":"#E85D75","bg":"#FFF2F4","icon":"smile","words":["AMOR","CARINHO","AFETO","TERNURA","PAIXÃO","AMIZADE","FRATERNIDADE","UNIÃO","COMPANHIA","SAUDADE","NOSTALGIA","ALEGRIA","FELICIDADE","JÚBILO","EUFORIA","ÊXTASE","CONTENTAMENTO","SORRISO","RISO","HUMOR","PAZ","CALMA","SERENIDADE","TRANQUILIDADE","HARMONIA","EQUILÍBRIO","LEVEZA","SOSSEGO","ALÍVIO","ESPERANÇA","OTIMISMO","CONFIANÇA","CRENÇA","GRATIDÃO","ORGULHO","HONRA","DIGNIDADE","VALOR","RESPEITO","EMPATIA","COMPAIXÃO","BONDADE","GENTILEZA","CORDIALIDADE","CORTESIA","EDUCAÇÃO","GENEROSIDADE","ALTRUÍSMO","SOLIDARIEDADE","CARIDADE","PARTILHA","PERDÃO","CLEMÊNCIA","TOLERÂNCIA","PACIÊNCIA","PRUDÊNCIA","MODÉSTIA","HUMILDADE","SIMPLICIDADE","PUREZA","SINCERIDADE","VERDADE","HONESTIDADE","INTEGRIDADE","LEALDADE","FIDELIDADE","JUSTIÇA","EQUIDADE","ÉTICA","CORAGEM","BRAVURA","OUSADIA","FIRMEZA","FORÇA","VIGOR","RESILIÊNCIA","SUPERAÇÃO","PERSISTÊNCIA","PERSEVERANÇA","DETERMINAÇÃO","DEDICAÇÃO","EMPENHO","ESFORÇO","FOCO","DISCIPLINA","ORDEM","ZELO","CUIDADO","ATENÇÃO","SABEDORIA","INTELIGÊNCIA","ASTÚCIA","CLAREZA","LUCIDEZ","CURIOSIDADE","CRIATIVIDADE","INSPIRAÇÃO","LIBERDADE","AUTONOMIA","INDEPENDÊNCIA","INICIATIVA","LIDERANÇA","COOPERAÇÃO","COLABORAÇÃO","APOIO","AMPARO","ABRIGO","PROTEÇÃO","SEGURANÇA","CONFORTO","ELOGIO","ESTIMA","ENCANTO","ADMIRAÇÃO","FASCÍNIO","MARAVILHA","SURPRESA","ESPANTO","TRISTEZA","MELANCOLIA","MÁGOA","LUTO","PENA","MEDO","RECEIO","PAVOR","SUSTO","ANSIEDADE","TENSÃO","ESTRESSE","PRESSÃO","RAIVA","FÚRIA","ÓDIO","IRA","CIÚME","INVEJA","VERGONHA","TIMIDEZ","CULPA","DÚVIDA","INCERTEZA","HESITAÇÃO","CONFUSÃO","CANSAÇO","TÉDIO","APATIA","SOLIDÃO","VAZIO","DESEJO","VONTADE","SONHO","ANSEIO","META","PROPÓSITO","SENTIDO","VIDA","ALMA","ESPÍRITO","CORAÇÃO","MENTE","ESSÊNCIA","VIRTUDE","MÉRITO","TALENTO","DOM","BRILHO","LUZ","ENERGIA","VIBRAÇÃO","MOTIVAÇÃO","ENTUSIASMO","ÂNIMO","PRAZER","SATISFAÇÃO","VITÓRIA","CONQUISTA","SUCESSO","TRIUNFO","GLÓRIA","BÊNÇÃO","DÁDIVA","MILAGRE","SORTE","DESTINO","FUTURO","PRESENTE","AGORA","MEMÓRIA","LEMBRANÇA","DOÇURA","MEIGUICE","SIMPATIA","CARISMA","ACOLHIMENTO","BENEVOLÊNCIA","DECÊNCIA","FERVOR","GARRA","GRACIOSIDADE","HEROÍSMO","HONRADEZ","IGUALDADE","NOBREZA","POLIDEZ","RETIDÃO","TEMPERANÇA","VIVACIDADE","SERIEDADE","PIEDADE","MANSIDÃO","BONDOSO","SINCERO","LEAL","VALENTE","CALMO","FELIZ","GRATO","FORTE","NOBRE"]},{"id":"brinquedos_nostalgia","label":"Objetos, Brinquedos e Nostalgia","color":"#8E44EC","bg":"#F6F0FF","icon":"star","words":["BONECA","BONECO","URSO","PELÚCIA","CARRINHO","CAMINHÃO","TREM","AVIÃOZINHO","BARQUINHO","FOGUETINHO","ROBÔ","SOLDADINHO","DINOSSAURO","BOLA","PETECA","PIÃO","IOIÔ","PIPA","PAPAGAIO","RAIA","BAMBOLÊ","CORDA","ELÁSTICO","AMARELINHA","BILBOQUÊ","CATAVENTO","APITO","BOLINHA","GUDE","TACO","ESTILINGUE","BICICLETA","VELOTROL","TRICICLO","PATINETE","PATINS","SKATE","CAVALINHO","BALANÇO","GANGORRA","ESCORREGADOR","CARROSSEL","CAMA","MOSAICO","LÓGICA","CUBO","MÁGICO","DOMINÓ","DAMAS","XADREZ","BARALHO","TRUNFO","DADOS","BINGO","LUDO","TRILHA","ROLETA","TRANCA","BATALHA","NAVAL","FORCA","STOP","ADEDANHA","JOGO","TABULEIRO","FICHA","PEÃO","MASSINHA","GELECA","ARGILA","GIZ","CERA","LÁPIS","COR","CANETINHA","AQUARELA","GUACHE","PINCEL","PAPEL","ORIGAMI","AVIÃO","BARCO","DOBRADURA","TESOURA","COLA","ADESIVO","FIGURINHA","ÁLBUM","GIBI","REVISTA","HISTÓRIA","CONTO","FÁBULA","FANTOCHE","MARIONETE","DEDOCHE","CASINHA","COZINHA","PANELINHA","CHAZINHO","FERRAMENTA","MALETA","ESTETOSCÓPIO","TECLADO","TAMBOR","FLAUTA","XILOFONE","CHOCALHO","MÓBILE","BERÇO","BLOCO","ENCAIXE","PEÇA","TIJOLO","TORRE","CASTELO","FORTE","CABANA","BARRACA","LONA","LANTERNA","BINÓCULO","LUPA","BÚSSOLA","TELESCÓPIO","FLIPERAMA","VIDEOGAME","CONSOLE","CARTUCHO","CONTROLE","MASCOTE","TOCADOR","FITA","CASSETE","VINIL","VITROLA","RÁDIO","TELEVISÃO","ANTENA","TELEFONE","DISCO","RELÓGIO","DESPERTADOR","CALENDÁRIO","FOTOGRAFIA","CÂMERA","FILME","SLIDE","PROJETOR","DIÁRIO","CADERNO","CANETA","BORRACHA","APONTADOR","RÉGUA","COMPASSO","MOCHILA","LANCHEIRA","PICOLÉ","BALA","PIRULITO","CHICLETE","ALGODÃO","DOCE","PIPOCA","PAÇOCA","SUSPIRO","SORVETE","BOLO","BRIGADEIRO","BOLHA","SABÃO","VARINHA","MÁSCARA","CAPA","ESPADA","ESCUDO","COROA","TIARA","VARAL","QUINTAL","RUA","CALÇADA","PRAÇA","PARQUE","RECREIO","FÉRIAS","AVÓS","CASA","INFÂNCIA","AMIGO","VIZINHO","BRINCAR","RIR","CORRER","LEMBRAR","ESCONDER","SALTAR","PEGAR","CANTAR","CIRANDA","RODA","PIQUE","BATATA","QUENTE","QUEIMADA","CHICOTE","LATA","PULA","MOLA","BALÃO","BEXIGA","CAIXINHA","MÚSICA","SOMBRA","LUNETA","POTE","MOEDA","ALPENDRE","JARDIM"]},{"id":"obras_construcao","label":"Ferramentas, Obras e Ofícios","color":"#536175","bg":"#F1F4F7","icon":"wrench","words":["PEDRA","TIJOLO","BLOCO","CIMENTO","AREIA","BRITA","CAL","ARGAMASSA","CONCRETO","GESSO","FERRO","AÇO","VERGALHÃO","ARAME","PREGO","PARAFUSO","PORCA","ARRUELA","REBOCO","EMBOÇO","PISO","AZULEJO","CERÂMICA","PORCELANATO","MÁRMORE","GRANITO","ARDÓSIA","LAJOTA","TELHA","RIPA","CAIBRO","VIGA","PILAR","COLUNA","LAJE","FUNDAÇÃO","SAPATA","ESTACA","ALICERCE","PAREDE","MURO","FACHADA","TELHADO","CALHA","RUFO","BEIRAL","FORRO","SANCA","RODAPÉ","MOLDURA","PORTA","BATENTE","GUARNIÇÃO","FECHADURA","DOBRADIÇA","MAÇANETA","TRANCA","JANELA","CAIXILHO","VENEZIANA","VIDRO","BOX","GRADE","PORTÃO","ESCADA","DEGRAU","CORRIMÃO","RAMPA","ELEVADOR","ANDAR","COBERTURA","SUBSOLO","GARAGEM","QUINTAL","JARDIM","PÁTIO","CALÇADA","MEIO","FIO","RUA","AVENIDA","PRAÇA","PONTE","VIADUTO","TÚNEL","ESTRADA","RODOVIA","BARRAGEM","REPRESA","CANAL","DUTO","TUBO","CANO","CONEXÃO","JOELHO","REGISTRO","VÁLVULA","TORNEIRA","SIFÃO","CAIXA","BOMBA","MOTOR","CABO","ELETRODUTO","CONDUÍTE","DISJUNTOR","FUSÍVEL","TOMADA","INTERRUPTOR","LÂMPADA","LUMINÁRIA","REFLETOR","QUADRO","NEUTRO","TERRA","FASE","VOLTAGEM","CORRENTE","TINTA","VERNIZ","SELADOR","MASSA","CORRIDA","FUNDO","DILUENTE","SOLVENTE","PINCEL","TRINCHA","ROLO","BANDEJA","LIXA","ESPÁTULA","COLHER","PEDREIRO","PRUMO","NÍVEL","ESQUADRO","TRENA","METRO","FITA","LINHA","GIZ","RÉGUA","ANDAIME","BETONEIRA","CARRINHO","MÃO","ENXADA","PICARETA","ALAVANCA","MARRETA","MARTELO","PONTEIRA","TALHADEIRA","SERROTE","SERRA","DISCO","FURADEIRA","BROCA","PARAFUSADEIRA","LIXADEIRA","PLAINA","FORMÃO","CHAVE","FENDA","ESTRELA","INGLESA","BICO","ALICATE","REBITE","TESOURA","ESTILETE","GRAMPEADOR","TORQUÊS","CAPACETE","LUVA","BOTA","ÓCULOS","MÁSCARA","CINTO","PROTETOR","OBRA","REFORMA","PROJETO","PLANTA","CROQUI","MAQUETE","ESCALA","ORÇAMENTO","SERVENTE","MESTRE","ENGENHEIRO","ARQUITETO","GRAMPO","CUNHA","BUCHA","LADRILHO","FUGA","REJUNTE","SILICONE","VEDANTE","IMPERMEÁVEL","MANTA","ESPUMA","SOLDA","MAÇARICO","ELETRODO","ESQUADRIA","PERFIL","ALVENARIA","CHAPISCO","ACABAMENTO","PINTURA","DRENAGEM","VALA","SARJETA","CISTERNA","CAÇAMBA","PALETE","TRELIÇA"]}];
+
+// ================= ÍCONES VETORIAIS (INLINE SVG) =================
+const ICONS = {
+  paw: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="9.5" r="2.2"/><circle cx="10.2" cy="5.8" r="2.2"/><circle cx="14.8" cy="5.8" r="2.2"/><circle cx="18.2" cy="9.5" r="2.2"/><path d="M12 11.2c-3 0-6 2.7-6 5.5 0 2 1.5 3.3 3.4 3.3 1 0 1.8-.5 2.6-.5s1.6.5 2.6.5c1.9 0 3.4-1.3 3.4-3.3 0-2.8-3-5.5-6-5.5z"/></svg>',
+  leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+  utensils: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+  briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+  music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  plane: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>',
+  mountain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 3l4 8 5-5 5 15H2L8 3z"/></svg>',
+  rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  flower: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3"/><circle cx="16.8" cy="10.5" r="3"/><circle cx="15" cy="16" r="3"/><circle cx="9" cy="16" r="3"/><circle cx="7.2" cy="10.5" r="3"/><circle cx="12" cy="12" r="2.2" fill="#FDE047"/></svg>',
+  shirt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>',
+  party: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3L2 22l10.7-3.79M4 3h.01M22 8h.01M15 2h.01M22 20h.01M22 2l-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M11 13l9 9"/></svg>',
+  smile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>',
+  wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+};
+
+const LEVELS = [
+  { name: "Fácil",         short: "Fácil",   stars: "★☆☆☆☆", color: "#15803D", bg: "#DCFCE7", dirs: [[0,1],[1,0]],                                                   arrowsText: "→ ↓",             desc: "Direita e para baixo" },
+  { name: "Médio",         short: "Médio",   stars: "★★☆☆☆", color: "#0369A1", bg: "#E0F2FE", dirs: [[0,1],[1,0],[1,1]],                                             arrowsText: "→ ↓ ↘",           desc: "Adiciona diagonal" },
+  { name: "Intermediário", short: "Interm.", stars: "★★★☆☆", color: "#B45309", bg: "#FEF3C7", dirs: [[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1]],                        arrowsText: "→ ↓ ← ↑ ↘ ↙",     desc: "Adiciona invertidas" },
+  { name: "Difícil",       short: "Difícil", stars: "★★★★☆", color: "#B91C1C", bg: "#FEE2E2", dirs: [[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]],         arrowsText: "Todas 8 direções",desc: "8 direções completas" },
+  { name: "Muito Difícil", short: "M. Dif.", stars: "★★★★★", color: "#6D28D9", bg: "#EDE9FE", dirs: [[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]],         arrowsText: "Todas 8 + denso", desc: "Super desafio gigante" }
+];
+
+// Frequência realista das letras no Português (preenchimento mais natural!)
+const PT_POOL = "AAAAAAAAAAAAAEEEEEEEEEEEEIIIIIIIIIIOOOOOOOOOOSSSSSSSSSSRRRRRRRRNNNNNNDDDDDDMMMMMMUUUUUUTTTTTTCCCCLLLLPPPPVVVVGGGGHHHQQBBBFFZZJJXXKWY";
+
+const FOUND_COLORS = [
+  "#BBF7D0", "#BAE6FD", "#FDE68A", "#FECDD3", "#DDD6FE",
+  "#FED7AA", "#A5F3FC", "#FBCFE8", "#D9F99D", "#C7D2FE"
+];
+
+// ================= PRNG DETERMINÍSTICO (MULBERRY32) =================
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function normWord(w) {
+  return w.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function shuffle(arr, rng) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+// ================= PLANO DOS 365 DIAS =================
+function buildSchedule(mode) {
+  const specs = [];
+  for (let d = 1; d <= 365; d++) {
+    let tier, wc;
+    if (d <= 73) {
+      tier = 0; wc = Math.round(20 + ((d - 1) / 72) * 15);        // 20..35
+    } else if (d <= 146) {
+      tier = 1; wc = Math.round(36 + ((d - 74) / 72) * 24);       // 36..60
+    } else if (d <= 219) {
+      tier = 2; wc = Math.round(61 + ((d - 147) / 72) * 34);      // 61..95
+    } else if (d <= 292) {
+      tier = 3; wc = Math.round(96 + ((d - 220) / 72) * 44);      // 96..140
+    } else {
+      tier = 4; wc = Math.round(141 + ((d - 293) / 72) * 59);     // 141..200
+    }
+    specs.push({ baseDay: d, tier, wc });
+  }
+  if (mode === "mixed") {
+    // Reordena para alternar níveis suavemente mantendo todos os 365 desafios de 20 a 200 palavras!
+    const buckets = [[], [], [], [], []];
+    specs.forEach(s => buckets[s.tier].push(s));
+    const mixed = [];
+    for (let i = 0; i < 73; i++) {
+      for (let t = 0; t < 5; t++) mixed.push(buckets[t][i]);
+    }
+    return mixed.map((s, idx) => ({
+      day: idx + 1,
+      tier: s.tier,
+      wc: s.wc,
+      themeIdx: idx % THEMES.length,
+      seed: (idx + 1) * 7919 + s.wc * 31
+    }));
+  }
+  return specs.map((s, idx) => ({
+    day: idx + 1,
+    tier: s.tier,
+    wc: s.wc,
+    themeIdx: idx % THEMES.length,
+    seed: (idx + 1) * 7919 + s.wc * 31
+  }));
+}
+
+// ================= GERADOR OTIMIZADO (100% DAS PALAVRAS GARANTIDAS) =================
+const puzzleCache = new Map();
+
+function getPuzzle(spec) {
+  const key = `${spec.day}_${spec.tier}_${spec.wc}_${spec.themeIdx}`;
+  if (puzzleCache.has(key)) return puzzleCache.get(key);
+
+  const theme = THEMES[spec.themeIdx];
+  const lvl = LEVELS[spec.tier];
+  const rng = mulberry32(spec.seed);
+
+  // Seleciona exatamente spec.wc palavras únicas do tema
+  const pool = theme.words.slice();
+  shuffle(pool, rng);
+  const chosenDisplay = pool.slice(0, spec.wc);
+  const wordEntries = chosenDisplay.map(disp => ({ disp, norm: normWord(disp) }));
+
+  // Ordenação alfabética para o banco de palavras (facilita leitura de 7 a 60+!)
+  const bankSorted = wordEntries.slice().sort((a, b) => a.disp.localeCompare(b.disp, "pt-BR"));
+
+  // Cálculo inicial da grade para maximizar legibilidade e garantir encaixe de 100%
+  const totalChars = wordEntries.reduce((s, e) => s + e.norm.length, 0);
+  const maxLen = wordEntries.reduce((m, e) => Math.max(m, e.norm.length), 0);
+  let minN = spec.wc <= 25 ? 15 : spec.wc <= 35 ? 16 : spec.wc <= 60 ? 18 : spec.wc <= 95 ? 21 : spec.wc <= 140 ? 25 : 30;
+  let startN = Math.max(minN, maxLen + 1, Math.floor(Math.sqrt(totalChars * 0.68)));
+
+  const dirs = lvl.dirs;
+  let finalGrid = null;
+  let finalN = startN;
+  let placements = [];
+
+  const packOrder = wordEntries.slice();
+  shuffle(packOrder, rng);
+  packOrder.sort((a, b) => b.norm.length - a.norm.length);
+
+  for (let N = startN; N <= 46; N++) {
+    const size = N * N;
+    const grid = new Uint8Array(size); // 0 = vazio, 65..90 = ASCII 'A'..'Z'
+    const letterPos = Array.from({ length: 26 }, () => []);
+    const tried = new Uint8Array(size * 8);
+    let stamp = 0;
+    const placedLocal = [];
+    let okAll = true;
+
+    for (let wi = 0; wi < packOrder.length; wi++) {
+      const entry = packOrder[wi];
+      const w = entry.norm;
+      const L = w.length;
+      const wCodes = new Uint8Array(L);
+      for (let i = 0; i < L; i++) wCodes[i] = w.charCodeAt(i);
+
+      stamp++;
+      if (stamp > 250) { tried.fill(0); stamp = 1; }
+
+      let bestOv = -1;
+      let candCount = 0;
+      const candR = [];
+      const candC = [];
+      const candD = [];
+
+      // 1) Busca ultrarrápida via índice de posições por letra (maximiza cruzamentos!)
+      for (let ci = 0; ci < L; ci++) {
+        const chIdx = wCodes[ci] - 65;
+        const posArr = letterPos[chIdx];
+        for (let pi = 0; pi < posArr.length; pi++) {
+          const p = posArr[pi];
+          const pr = (p / N) | 0;
+          const pc = p - pr * N;
+          for (let di = 0; di < dirs.length; di++) {
+            const dr = dirs[di][0], dc = dirs[di][1];
+            const sr = pr - dr * ci;
+            const sc = pc - dc * ci;
+            const er = sr + dr * (L - 1);
+            const ec = sc + dc * (L - 1);
+            if (sr < 0 || sr >= N || sc < 0 || sc >= N || er < 0 || er >= N || ec < 0 || ec >= N) continue;
+            const tKey = (sr * N + sc) * 8 + di;
+            if (tried[tKey] === stamp) continue;
+            tried[tKey] = stamp;
+
+            let ok = true, ov = 0;
+            let rr = sr, cc = sc;
+            for (let k = 0; k < L; k++) {
+              const cur = grid[rr * N + cc];
+              if (cur === wCodes[k]) ov++;
+              else if (cur !== 0) { ok = false; break; }
+              rr += dr; cc += dc;
+            }
+            if (ok) {
+              if (ov > bestOv) {
+                bestOv = ov;
+                candR.length = 0; candC.length = 0; candD.length = 0;
+                candR.push(sr); candC.push(sc); candD.push(di);
+                candCount = 1;
+              } else if (ov === bestOv && candCount < 10) {
+                candR.push(sr); candC.push(sc); candD.push(di);
+                candCount++;
+              }
+            }
+          }
+        }
+      }
+
+      let sr = -1, sc = -1, di = -1;
+      if (candCount > 0) {
+        const pick = Math.floor(rng() * candCount);
+        sr = candR[pick]; sc = candC[pick]; di = candD[pick];
+      } else {
+        // 2) Fallback: busca primeira posição livre compacta
+        outer:
+        for (let dTry = 0; dTry < dirs.length; dTry++) {
+          const dIdx = (wi + dTry) % dirs.length;
+          const dr = dirs[dIdx][0], dc = dirs[dIdx][1];
+          for (let r = 0; r < N; r++) {
+            const er = r + dr * (L - 1);
+            if (er < 0 || er >= N) continue;
+            for (let c = 0; c < N; c++) {
+              const ec = c + dc * (L - 1);
+              if (ec < 0 || ec >= N) continue;
+              let ok = true, rr = r, cc = c;
+              for (let k = 0; k < L; k++) {
+                const cur = grid[rr * N + cc];
+                if (cur !== 0 && cur !== wCodes[k]) { ok = false; break; }
+                rr += dr; cc += dc;
+              }
+              if (ok) { sr = r; sc = c; di = dIdx; break outer; }
+            }
+          }
+        }
+      }
+
+      if (sr === -1) { okAll = false; break; }
+
+      const dr = dirs[di][0], dc = dirs[di][1];
+      let rr = sr, cc = sc;
+      for (let k = 0; k < L; k++) {
+        const idx = rr * N + cc;
+        if (grid[idx] === 0) {
+          grid[idx] = wCodes[k];
+          letterPos[wCodes[k] - 65].push(idx);
+        }
+        rr += dr; cc += dc;
+      }
+      placedLocal.push({
+        disp: entry.disp,
+        norm: entry.norm,
+        sr, sc, dr, dc, len: L
+      });
+    }
+
+    if (okAll) {
+      // Marca máscara de células da solução e preenche vazios com frequência PT-BR
+      const solMask = new Uint8Array(size);
+      for (const pl of placedLocal) {
+        for (let k = 0; k < pl.len; k++) {
+          solMask[(pl.sr + pl.dr * k) * N + (pl.sc + pl.dc * k)] = 1;
+        }
+      }
+      for (let i = 0; i < size; i++) {
+        if (grid[i] === 0) {
+          grid[i] = PT_POOL.charCodeAt(Math.floor(rng() * PT_POOL.length));
+        }
+      }
+      finalGrid = grid;
+      finalN = N;
+      placements = placedLocal;
+      // Anexa solMask
+      const pObj = {
+        spec, theme, lvl, N: finalN, grid: finalGrid, solMask,
+        words: bankSorted, placements
+      };
+      puzzleCache.set(key, pObj);
+      return pObj;
+    }
+  }
+  throw new Error("Não foi possível alocar palavras no dia " + spec.day);
+}
+
+// ================= COMPASSO DE DIREÇÕES (SVG) =================
+function compassSVG(tier, color) {
+  const act = {
+    r:  true,
+    d:  true,
+    dr: tier >= 1,
+    l:  tier >= 2,
+    u:  tier >= 2,
+    dl: tier >= 2,
+    ur: tier >= 3,
+    ul: tier >= 3
+  };
+  const stroke = on => on ? color : "#CBD5E1";
+  const w = on => on ? "2.2" : "1.2";
+  const arrow = (x2, y2, on) =>
+    `<line x1="16" y1="16" x2="${x2}" y2="${y2}" stroke="${stroke(on)}" stroke-width="${w(on)}" stroke-linecap="round"/>` +
+    (on ? `<circle cx="${x2}" cy="${y2}" r="1.9" fill="${color}"/>` : '');
+  return `<svg viewBox="0 0 32 32">
+    ${arrow(28, 16, act.r)}
+    ${arrow(16, 28, act.d)}
+    ${arrow(24.5, 24.5, act.dr)}
+    ${arrow(4, 16, act.l)}
+    ${arrow(16, 4, act.u)}
+    ${arrow(7.5, 24.5, act.dl)}
+    ${arrow(24.5, 7.5, act.ur)}
+    ${arrow(7.5, 7.5, act.ul)}
+    <circle cx="16" cy="16" r="2.2" fill="#0F172A"/>
+  </svg>`;
+}
+
+// ================= PROGRESSO DIGITAL (localStorage) =================
+const STORE_KEY = "cp365_found_v1";
+let foundState = {};
+try { foundState = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e) { foundState = {}; }
+function saveFound() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(foundState)); } catch(e) {}
+}
+
+// ================= LAYOUT DINÂMICO POR QUANTIDADE DE PALAVRAS =================
+function computeLayout(wc, N) {
+  let cols, rowH, bankFont, chkSize, titleH;
+  if (wc <= 35)      { cols = 4; rowH = 4.65; bankFont = 8.4; chkSize = 2.8; titleH = 4.8; }
+  else if (wc <= 60) { cols = 4; rowH = 3.95; bankFont = 7.7; chkSize = 2.5; titleH = 4.6; }
+  else if (wc <= 95) { cols = 5; rowH = 3.30; bankFont = 6.9; chkSize = 2.2; titleH = 4.4; }
+  else if (wc <= 140){ cols = 6; rowH = 2.82; bankFont = 6.2; chkSize = 2.0; titleH = 4.2; }
+  else               { cols = 6; rowH = 2.38; bankFont = 5.6; chkSize = 1.75; titleH = 4.0; }
+
+  const rows = Math.ceil(wc / cols);
+  const bankH = 5.4 + titleH + rows * rowH; // altura real do banco de palavras (com borda e padding)
+  // Espaço útil da página A4: 297 - 8(top) - 7(bot) = 282mm
+  // Header: ~22mm | Footer: ~5.2mm | Gaps+padding: ~6.5mm -> 248.3mm livres (margem extra >= 4mm!)
+  const maxGridH = 244 - bankH;
+  const maxGridW = 182;
+  const gridMM = Math.max(115, Math.min(maxGridW, Math.floor(maxGridH)));
+  const cellMM = (gridMM - 2.4) / N;
+  // Converte mm -> pt de forma proporcional e super legível (1mm ≈ 2.835pt)
+  const cellFontPt = Math.max(6.2, Math.min(20.5, cellMM * 1.92));
+  return { cols, rowH, bankFont, chkSize, gridMM, cellFontPt };
+}
+
+// ================= CONSTRUÇÃO DAS PÁGINAS =================
+function sideClass(pageNum) {
+  return (pageNum % 2 === 1) ? "side-right" : "side-left";
+}
+
+function makeFooter(pageNum, leftText) {
+  return `<div class="sheet-footer">
+    <span>${leftText}</span>
+    <span class="page-num-pill">Pág. ${pageNum}</span>
+  </div>`;
+}
+
+function createCoverSheet(pageNum) {
+  const el = document.createElement("section");
+  el.className = "sheet cover-sheet cover-front " + sideClass(pageNum);
+  const demo = [
+    ["A","M","O","R","X","V","I","D","A"],
+    ["F","E","L","I","Z","R","A","T","O"],
+    ["B","S","O","L","R","M","A","C","O"],
+    ["P","A","Z","T","A","R","T","E","R"],
+    ["C","A","S","A","L","U","Z","S","E"],
+    ["L","I","V","R","O","F","E","I","R"]
+  ];
+  const hi = {
+    "0,0":"cd-h1","0,1":"cd-h1","0,2":"cd-h1","0,3":"cd-h1",
+    "0,5":"cd-h4","0,6":"cd-h4","0,7":"cd-h4","0,8":"cd-h4",
+    "1,0":"cd-h2","1,1":"cd-h2","1,2":"cd-h2","1,3":"cd-h2","1,4":"cd-h2",
+    "2,1":"cd-h3","2,2":"cd-h3","2,3":"cd-h3",
+    "3,0":"cd-h4","3,1":"cd-h4","3,2":"cd-h4",
+    "3,4":"cd-h1","3,5":"cd-h1","3,6":"cd-h1","3,7":"cd-h1",
+    "4,0":"cd-h5","4,1":"cd-h5","4,2":"cd-h5","4,3":"cd-h5",
+    "4,4":"cd-h2","4,5":"cd-h2","4,6":"cd-h2",
+    "5,0":"cd-h3","5,1":"cd-h3","5,2":"cd-h3","5,3":"cd-h3","5,4":"cd-h3"
+  };
+  let gridHtml = "";
+  for (let r = 0; r < demo.length; r++) {
+    for (let c = 0; c < demo[r].length; c++) {
+      const cls = hi[`${r},${c}`] || "";
+      gridHtml += `<div class="cd-cell ${cls}">${demo[r][c]}</div>`;
+    }
+  }
+  el.innerHTML = `
+    <div class="cover-inner">
+      <div class="cover-ribbon-top"></div>
+      <div class="cover-kicker">EDIÇÃO ESPECIAL • FRENTE E VERSO</div>
+      <div class="cover-title-box">
+        <div class="cover-big-num">365</div>
+        <div class="cover-title">Caça-Palavras</div>
+        <div class="cover-sub">Um desafio colorido por dia para treinar a mente e se divertir do Fácil ao Muito Difícil — para todas as idades, de 7 a 60+ anos!</div>
+      </div>
+      <div class="cover-demo-grid">${gridHtml}</div>
+      <div class="cover-stats">
+        <div class="cs-card" style="--c:#EF4444"><div class="num">365</div><div class="lbl">1 Jogo por Dia</div></div>
+        <div class="cs-card" style="--c:#16A34A"><div class="num">20</div><div class="lbl">Temas Variados</div></div>
+        <div class="cs-card" style="--c:#0284C7"><div class="num">20–200</div><div class="lbl">Palavras por Jogo</div></div>
+        <div class="cs-card" style="--c:#8B5CF6"><div class="num">5 Níveis</div><div class="lbl">Fácil ao M. Difícil</div></div>
+      </div>
+      <div class="cover-footer">Caderno de Passatempos • Imprimir em A4 Frente e Verso (virar na borda longa) • 1 jogo por página</div>
+      <div class="cover-ribbon-bot"></div>
+    </div>`;
+  return el;
+}
+
+function createHowToSheet(pageNum) {
+  const el = document.createElement("section");
+  el.className = "sheet " + sideClass(pageNum);
+  const lvCards = LEVELS.map((lv, i) => {
+    const ranges = ["Dias 1–73 • 20 a 35 palavras","Dias 74–146 • 36 a 60 palavras","Dias 147–219 • 61 a 95 palavras","Dias 220–292 • 96 a 140 palavras","Dias 293–365 • 141 a 200 palavras"];
+    return `<div class="lv-card" style="--c:${lv.color};--bg:${lv.bg}">
+      <div><div class="lv-name">${lv.name}</div><div style="font-size:8pt;color:${lv.color};letter-spacing:1px;">${lv.stars}</div></div>
+      <div class="lv-desc">${ranges[i]}<br>${lv.desc}</div>
+      <div class="lv-arrows">${lv.arrowsText}</div>
+    </div>`;
+  }).join("");
+  const months = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  el.innerHTML = `
+    <div class="intro-header">
+      <h2>Folha de Rosto &amp; Como Jogar</h2>
+      <span class="intro-badge">GUIA RÁPIDO</span>
+    </div>
+    <div class="owner-box">
+      <h3>Este caderno pertence a:</h3>
+      <div class="fill-line">Nome:<span class="line"></span></div>
+      <div class="fill-line">Início:<span class="line" style="max-width:46mm"></span> Meta do ano:<span class="line"></span></div>
+    </div>
+    <h3 style="font-family:var(--font-display);font-size:12pt;margin:0 0 2.5mm;color:#0F172A;">Os 5 Níveis de Desafio</h3>
+    <div class="levels-list">${lvCards}</div>
+    <div class="info-grid-2">
+      <div class="info-card">
+        <h4>Regras Amigáveis</h4>
+        <ul>
+          <li>Na grade, as palavras estão em <strong>MAIÚSCULAS sem acento e sem cedilha</strong> (ex.: CORAÇÃO = CORACAO).</li>
+          <li>Circule cada palavra encontrada com lápis colorido ou marca-texto claro.</li>
+          <li>Marque o quadradinho ao lado da palavra na lista para acompanhar seu progresso.</li>
+          <li>Confira a <strong>bússola de setas</strong> no cabeçalho de cada jogo para saber as direções permitidas!</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>Dicas para Imprimir Frente e Verso</h4>
+        <ul>
+          <li>Tamanho do papel: <strong>A4 (210 × 297 mm)</strong>.</li>
+          <li>Escala: <strong>100%</strong> • Margens: <strong>Nenhuma</strong>.</li>
+          <li>Ative <strong>"Gráficos de fundo"</strong> para manter todas as cores.</li>
+          <li>Imprimir em ambos os lados: <strong>virar na borda longa</strong>. As margens internas (16 mm) já alternam automaticamente para espiral ou grampo!</li>
+        </ul>
+      </div>
+    </div>
+    <div class="months-track">
+      <h4>Rastreador dos 12 Meses — Pinte ou marque cada mês concluído!</h4>
+      <div class="months-grid">
+        ${months.map(m => `<div class="m-box">${m}<span class="m-chk"></span></div>`).join("")}
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    ${makeFooter(pageNum, "365 Caça-Palavras • Guia e Regras")}
+  `;
+  return el;
+}
+
+function createThemesSheet(pageNum) {
+  const el = document.createElement("section");
+  el.className = "sheet " + sideClass(pageNum);
+  const cards = THEMES.map((t, idx) => {
+    const count = Math.floor(365 / 20) + (idx < (365 % 20) ? 1 : 0);
+    return `<div class="th-card" style="--tc:${t.color};--tbg:${t.bg}">
+      <div class="th-ico">${ICONS[t.icon]}</div>
+      <div>
+        <div class="th-name">${idx + 1}. ${t.label}</div>
+        <div class="th-meta">${count} jogos no ano • ${t.words.length} palavras no acervo</div>
+      </div>
+    </div>`;
+  }).join("");
+  el.innerHTML = `
+    <div class="intro-header">
+      <h2>Os 20 Temas do Caderno</h2>
+      <span class="intro-badge">4.636 PALAVRAS ÚNICAS</span>
+    </div>
+    <p style="font-size:9.3pt;font-weight:700;color:#475569;margin:0 0 4mm;line-height:1.4;">
+      Todos os dias você explora um tema diferente em rotação contínua — nunca há dois dias seguidos iguais! Cada desafio sorteia palavras variadas do acervo para manter o cérebro ativo e a diversão renovada.
+    </p>
+    <div class="themes-grid">${cards}</div>
+    <div style="flex:1"></div>
+    <div style="background:#FFFBEB;border:2px solid #FCD34D;border-radius:11px;padding:3.5mm 4.5mm;margin-bottom:3mm;font-size:8.4pt;font-weight:700;color:#78350F;line-height:1.4;">
+      <strong>Dica para jogar em família (7 a 60+ anos):</strong> Nos dias <em>Fácil</em> e <em>Médio</em>, experimente disputar quem encontra 5 palavras primeiro! Nos dias <em>Difícil</em> e <em>Muito Difícil</em>, joguem em dupla dividindo as colunas do banco de palavras.
+    </div>
+    ${makeFooter(pageNum, "365 Caça-Palavras • Catálogo de Temas")}
+  `;
+  return el;
+}
+
+function createTrackerSheet(pageNum) {
+  const el = document.createElement("section");
+  el.className = "sheet " + sideClass(pageNum);
+  let cells = "";
+  for (let d = 1; d <= 365; d++) {
+    const t = d <= 73 ? 0 : d <= 146 ? 1 : d <= 219 ? 2 : d <= 292 ? 3 : 4;
+    cells += `<div class="tk-sq tier-${t}">${d}</div>`;
+  }
+  el.innerHTML = `
+    <div class="intro-header">
+      <h2>Meu Desafio 365 Dias</h2>
+      <span class="intro-badge">PINTE 1 POR DIA</span>
+    </div>
+    <p style="font-size:9pt;font-weight:700;color:#475569;margin:0 0 2mm;">
+      A cada caça-palavras concluído, pinte ou faça um X no número do dia! As cores indicam os 5 níveis progressivos do ano:
+      <strong style="color:#15803D">Verde (Fácil)</strong> •
+      <strong style="color:#0369A1">Azul (Médio)</strong> •
+      <strong style="color:#B45309">Amarelo (Interm.)</strong> •
+      <strong style="color:#B91C1C">Vermelho (Difícil)</strong> •
+      <strong style="color:#6D28D9">Roxo (Muito Difícil)</strong>.
+    </p>
+    <div class="tracker-365">${cells}</div>
+    <div class="goals-box">
+      <h4>Anotações, Recordes e Temas Favoritos</h4>
+      <div class="ruled"></div>
+      <div class="ruled"></div>
+      <div class="ruled"></div>
+      <div class="ruled"></div>
+      <div class="ruled"></div>
+    </div>
+    <div style="flex:1"></div>
+    ${makeFooter(pageNum, "365 Caça-Palavras • Quadro de Progresso Anual")}
+  `;
+  return el;
+}
+
+function createBackCoverSheet(pageNum) {
+  const el = document.createElement("section");
+  el.className = "sheet cover-sheet " + sideClass(pageNum);
+  el.innerHTML = `
+    <div class="back-cover-inner">
+      <div class="cover-ribbon-top"></div>
+      <div class="trophy-circle">
+        <svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+      </div>
+      <h2 class="back-title">Parabéns!</h2>
+      <p class="back-text">
+        Você encarou 365 dias de leitura, atenção, memória e diversão — viajando por 20 temas incríveis do nível Fácil ao Muito Difícil!
+      </p>
+      <div class="cert-box">
+        <h3>Certificado de Conquista</h3>
+        <div class="fill-line">Concluiu com mérito:<span class="line"></span></div>
+        <div class="fill-line">Data de conclusão:<span class="line" style="max-width:45mm"></span> Assinatura:<span class="line"></span></div>
+        <div class="fill-line">Meu jogo favorito foi o Dia:<span class="line" style="max-width:25mm"></span> Tema:<span class="line"></span></div>
+      </div>
+      <div style="margin-top:12mm;font-size:9.5pt;font-weight:800;color:#64748B;">
+        365 Caça-Palavras • 20 Temas • De 20 a 200 palavras por página • Para todas as idades (7 a 60+)
+      </div>
+      <div class="cover-ribbon-bot"></div>
+    </div>`;
+  return el;
+}
+
+// ================= RENDERIZAÇÃO DE UM JOGO (LAZY OU COMPLETA) =================
+function buildPuzzleContent(sheet, pObj, pageNum) {
+  const { spec, theme, lvl, N, grid, solMask, words, placements } = pObj;
+  const lay = computeLayout(spec.wc, N);
+  const foundSet = new Set(foundState[spec.day] || []);
+
+  sheet.style.setProperty("--tc", theme.color);
+  sheet.style.setProperty("--tbg", theme.bg);
+  sheet.style.setProperty("--lc", lvl.color);
+  sheet.style.setProperty("--lbg", lvl.bg);
+
+  const dayStr = String(spec.day).padStart(3, "0");
+  const initialFound = foundSet.size;
+
+  // Grade HTML
+  const gridCells = [];
+  for (let i = 0; i < N * N; i++) {
+    const ch = String.fromCharCode(grid[i]);
+    const r = (i / N) | 0;
+    const c = i - r * N;
+    const solCls = solMask[i] ? " sol-cell" : "";
+    gridCells.push(`<div class="lg-cell${solCls}" data-r="${r}" data-c="${c}">${ch}</div>`);
+  }
+
+  // Lista de palavras HTML
+  const wordItems = words.map(w => {
+    const doneCls = foundSet.has(w.norm) ? " done" : "";
+    const extraScale = w.disp.length >= 12 ? "font-size:" + (lay.bankFont * 0.90).toFixed(2) + "pt;" : "";
+    return `<div class="wb-item${doneCls}" data-norm="${w.norm}" style="height:${lay.rowH}mm;font-size:${lay.bankFont}pt;${extraScale}" title="${w.disp}">` +
+      `<span class="wb-chk" style="width:${lay.chkSize}mm;height:${lay.chkSize}mm;"></span>` +
+      `<span>${w.disp}</span></div>`;
+  }).join("");
+
+  sheet.innerHTML = `
+    <div class="puzzle-header">
+      <div class="ph-top">
+        <div class="ph-left">
+          <div class="day-pill"><small>DIA</small>${dayStr}</div>
+          <div class="ph-icon">${ICONS[theme.icon]}</div>
+          <div class="ph-titles">
+            <div class="ph-theme">${theme.label}</div>
+            <div class="ph-sub">${spec.wc} palavras para encontrar • Grade ${N}×${N} • ${lvl.arrowsText}</div>
+          </div>
+        </div>
+        <div class="ph-right">
+          <div class="lvl-badge">
+            <span class="lv-txt">${lvl.name}</span>
+            <span class="lv-stars">${lvl.stars}</span>
+          </div>
+          <div class="compass" title="Direções permitidas neste nível">${compassSVG(spec.tier, lvl.color)}</div>
+        </div>
+      </div>
+      <div class="ph-meta">
+        <span>Data:<span class="field-line" style="width:20mm"></span></span>
+        <span>Tempo:<span class="field-line" style="width:16mm"></span></span>
+        <span class="found-counter">Encontrei: <strong class="fc-num">${initialFound}</strong> / ${spec.wc}</span>
+        <span class="done-chk"><span class="sq"></span>Feito!</span>
+      </div>
+    </div>
+    <div class="puzzle-body">
+      <div class="grid-frame">
+        <div class="letter-grid" style="width:${lay.gridMM - 2.4}mm;height:${lay.gridMM - 2.4}mm;grid-template-columns:repeat(${N},1fr);grid-template-rows:repeat(${N},1fr);font-size:${lay.cellFontPt.toFixed(2)}pt;">
+          ${gridCells.join("")}
+        </div>
+      </div>
+      <div class="word-bank">
+        <div class="wb-title">
+          <span>PALAVRAS PARA ENCONTRAR (${spec.wc})</span>
+          <span class="wb-note">Na grade: sem acentos e sem cedilha</span>
+        </div>
+        <div class="wb-list" style="grid-template-columns:repeat(${lay.cols},minmax(0,1fr));">
+          ${wordItems}
+        </div>
+      </div>
+    </div>
+    ${makeFooter(pageNum, `365 Caça-Palavras • Dia ${spec.day}/365 • ${theme.label} • Nível ${lvl.name}`)}
+  `;
+
+  // Restaura marcações digitais salvas
+  const gridEl = sheet.querySelector(".letter-grid");
+  const allCells = gridEl.children;
+  const paintWord = (norm, colorIdx) => {
+    const pl = placements.find(p => p.norm === norm);
+    if (!pl) return;
+    const bg = FOUND_COLORS[colorIdx % FOUND_COLORS.length];
+    for (let k = 0; k < pl.len; k++) {
+      const idx = (pl.sr + pl.dr * k) * N + (pl.sc + pl.dc * k);
+      const cell = allCells[idx];
+      if (cell) {
+        cell.classList.add("found-cell");
+        cell.style.setProperty("--fbg", bg);
+      }
+    }
+  };
+  let ci = 0;
+  foundSet.forEach(norm => paintWord(norm, ci++));
+
+  // Interatividade clique na 1ª e última letra!
+  let startCell = null;
+  const updateCounter = () => {
+    const fc = sheet.querySelector(".fc-num");
+    if (fc) fc.textContent = String((foundState[spec.day] || []).length);
+  };
+  const toggleWordDone = (norm, forceOn) => {
+    let arr = foundState[spec.day] ? foundState[spec.day].slice() : [];
+    const exists = arr.includes(norm);
+    if (forceOn === true && !exists) {
+      arr.push(norm);
+      paintWord(norm, arr.length - 1);
+    } else if (forceOn === undefined) {
+      if (exists) {
+        arr = arr.filter(x => x !== norm);
+        // Repinta células encontradas
+        for (let i = 0; i < allCells.length; i++) {
+          allCells[i].classList.remove("found-cell");
+          allCells[i].style.removeProperty("--fbg");
+        }
+        arr.forEach((n, idx) => paintWord(n, idx));
+      } else {
+        arr.push(norm);
+        paintWord(norm, arr.length - 1);
+      }
+    }
+    foundState[spec.day] = arr;
+    saveFound();
+    const item = sheet.querySelector(`.wb-item[data-norm="${norm}"]`);
+    if (item) item.classList.toggle("done", arr.includes(norm));
+    updateCounter();
+  };
+
+  sheet.querySelector(".wb-list").addEventListener("click", (e) => {
+    const item = e.target.closest(".wb-item");
+    if (!item) return;
+    toggleWordDone(item.dataset.norm);
+  });
+
+  gridEl.addEventListener("click", (e) => {
+    const cell = e.target.closest(".lg-cell");
+    if (!cell) return;
+    const r = Number(cell.dataset.r), c = Number(cell.dataset.c);
+    if (!startCell) {
+      startCell = { r, c, el: cell };
+      cell.classList.add("selected-start");
+      return;
+    }
+    startCell.el.classList.remove("selected-start");
+    const r1 = startCell.r, c1 = startCell.c;
+    startCell = null;
+    if (r1 === r && c1 === c) return;
+
+    const drRaw = r - r1, dcRaw = c - c1;
+    const steps = Math.max(Math.abs(drRaw), Math.abs(dcRaw));
+    if (drRaw !== 0 && dcRaw !== 0 && Math.abs(drRaw) !== Math.abs(dcRaw)) return;
+    const dr = drRaw === 0 ? 0 : drRaw / Math.abs(drRaw);
+    const dc = dcRaw === 0 ? 0 : dcRaw / Math.abs(dcRaw);
+
+    let forward = "";
+    for (let k = 0; k <= steps; k++) {
+      forward += String.fromCharCode(grid[(r1 + dr * k) * N + (c1 + dc * k)]);
+    }
+    const backward = forward.split("").reverse().join("");
+    const match = placements.find(p => p.norm === forward || p.norm === backward);
+    if (match) toggleWordDone(match.norm, true);
+  });
+
+  sheet.dataset.rendered = "1";
+}
+
+function buildSolutionGroupSheet(specsChunk, pageNum) {
+  const el = document.createElement("section");
+  el.className = "sheet " + sideClass(pageNum);
+  const cardsHtml = specsChunk.map(spec => {
+    const pObj = getPuzzle(spec);
+    const { theme, lvl, N, grid, solMask } = pObj;
+    const cellSizeMM = 84 / N;
+    const fontPt = Math.max(3.6, Math.min(8.2, cellSizeMM * 1.95));
+    let mini = "";
+    for (let i = 0; i < N * N; i++) {
+      mini += `<div class="sm-cell${solMask[i] ? " on" : ""}">${String.fromCharCode(grid[i])}</div>`;
+    }
+    return `<div class="sol-card" style="--tc:${theme.color};--tbg:${theme.bg}">
+      <div class="sol-head">
+        <span>Dia ${String(spec.day).padStart(3,"0")} • ${theme.label}</span>
+        <span class="sh-r">${lvl.short} • ${spec.wc} pal.</span>
+      </div>
+      <div class="sol-mini-grid" style="width:84mm;height:84mm;grid-template-columns:repeat(${N},1fr);grid-template-rows:repeat(${N},1fr);font-size:${fontPt.toFixed(2)}pt;">
+        ${mini}
+      </div>
+      <div class="sol-foot">Grade ${N}×${N} • As letras destacadas revelam todas as ${spec.wc} palavras</div>
+    </div>`;
+  }).join("");
+
+  el.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #CBD5E1;padding-bottom:1.6mm;margin-bottom:2mm;flex-shrink:0;">
+      <strong style="font-family:var(--font-display);font-size:11.5pt;color:#0F172A;">Gabarito Compacto</strong>
+      <span style="font-size:7.6pt;font-weight:800;color:#64748B;">Dias ${specsChunk[0].day} a ${specsChunk[specsChunk.length-1].day}</span>
+    </div>
+    <div class="sol-grid-page">${cardsHtml}</div>
+    ${makeFooter(pageNum, "365 Caça-Palavras • Gabarito Oficial")}
+  `;
+  return el;
+}
+
+// ================= ORQUESTRAÇÃO E RENDERIZAÇÃO LAZY =================
+let currentSpecs = [];
+let lazyObserver = null;
+
+function populateThemeFilter() {
+  const sel = document.getElementById("filterTheme");
+  THEMES.forEach((t, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = `${idx + 1}. ${t.label}`;
+    sel.appendChild(opt);
+  });
+}
+
+function getFilteredSpecs() {
+  const mode = document.getElementById("orderMode").value;
+  const from = Math.max(1, Math.min(365, parseInt(document.getElementById("dayFrom").value || "1", 10)));
+  const to = Math.max(from, Math.min(365, parseInt(document.getElementById("dayTo").value || "365", 10)));
+  document.getElementById("dayFrom").value = from;
+  document.getElementById("dayTo").value = to;
+
+  const lvFilter = document.getElementById("filterLevel").value;
+  const thFilter = document.getElementById("filterTheme").value;
+
+  return buildSchedule(mode).filter(s => {
+    if (s.day < from || s.day > to) return false;
+    if (lvFilter !== "all" && String(s.tier) !== lvFilter) return false;
+    if (thFilter !== "all" && String(s.themeIdx) !== thFilter) return false;
+    return true;
+  });
+}
+
+function renderBook() {
+  if (lazyObserver) { lazyObserver.disconnect(); lazyObserver = null; }
+  const container = document.getElementById("bookContainer");
+  container.innerHTML = "";
+
+  const includeCover = document.getElementById("chkCover").checked;
+  const includeSol = document.getElementById("chkSolutionsBook").checked;
+  const includeBack = document.getElementById("chkBackCover").checked;
+
+  currentSpecs = getFilteredSpecs();
+  let pageNum = 1;
+
+  if (includeCover) {
+    container.appendChild(createCoverSheet(pageNum++));
+    container.appendChild(createHowToSheet(pageNum++));
+    container.appendChild(createThemesSheet(pageNum++));
+    container.appendChild(createTrackerSheet(pageNum++));
+  }
+
+  // Cria placeholders leves para os jogos (renderização instantânea!)
+  const puzzleSheets = [];
+  currentSpecs.forEach((spec, idx) => {
+    const pNum = pageNum++;
+    const sheet = document.createElement("section");
+    sheet.className = "sheet placeholder-sheet " + sideClass(pNum);
+    sheet.dataset.idx = String(idx);
+    sheet.dataset.pnum = String(pNum);
+    sheet.dataset.rendered = "0";
+    sheet.textContent = `Carregando Dia ${spec.day}...`;
+    container.appendChild(sheet);
+    puzzleSheets.push(sheet);
+  });
+
+  // Seção de gabarito compacto (4 por página)
+  let solPagesCount = 0;
+  const solChunks = [];
+  if (includeSol && currentSpecs.length > 0) {
+    for (let i = 0; i < currentSpecs.length; i += 4) {
+      solChunks.push(currentSpecs.slice(i, i + 4));
+    }
+    solChunks.forEach((chunk, ci) => {
+      const pNum = pageNum++;
+      const el = document.createElement("section");
+      el.className = "sheet placeholder-sheet sol-holder " + sideClass(pNum);
+      el.dataset.solIdx = String(ci);
+      el.dataset.pnum = String(pNum);
+      el.dataset.rendered = "0";
+      el.textContent = `Carregando Gabarito (Dias ${chunk[0].day}–${chunk[chunk.length-1].day})...`;
+      container.appendChild(el);
+      solPagesCount++;
+    });
+  }
+
+  if (includeBack) {
+    container.appendChild(createBackCoverSheet(pageNum++));
+  }
+
+  const totalPages = pageNum - 1;
+  document.getElementById("statusText").innerHTML =
+    `Exibindo <strong>${currentSpecs.length} jogos</strong> • Total de <strong>${totalPages} páginas A4</strong> ` +
+    `(${Math.ceil(totalPages / 2)} folhas frente e verso)` +
+    (solPagesCount ? ` • Inclui ${solPagesCount} págs de gabarito` : "");
+
+  // Renderiza imediatamente as primeiras 4 folhas de jogo para feedback instantâneo
+  const firstBatch = puzzleSheets.slice(0, 4);
+  firstBatch.forEach(sh => {
+    sh.classList.remove("placeholder-sheet");
+    buildPuzzleContent(sh, getPuzzle(currentSpecs[Number(sh.dataset.idx)]), Number(sh.dataset.pnum));
+  });
+
+  // IntersectionObserver renderiza cada página conforme rola (suave e sem travar!)
+  if ("IntersectionObserver" in window) {
+    lazyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const sh = en.target;
+        if (sh.dataset.rendered === "1") return;
+        sh.classList.remove("placeholder-sheet");
+        if (sh.dataset.idx !== undefined) {
+          buildPuzzleContent(sh, getPuzzle(currentSpecs[Number(sh.dataset.idx)]), Number(sh.dataset.pnum));
+        } else if (sh.dataset.solIdx !== undefined) {
+          const built = buildSolutionGroupSheet(solChunks[Number(sh.dataset.solIdx)], Number(sh.dataset.pnum));
+          sh.replaceWith(built);
+          lazyObserver.unobserve(sh);
+          return;
+        }
+        lazyObserver.unobserve(sh);
+      });
+    }, { rootMargin: "900px 0px" });
+
+    container.querySelectorAll(".placeholder-sheet").forEach(sh => lazyObserver.observe(sh));
+  }
+  window.__solChunks = solChunks;
+}
+
+// Renderização em lotes assíncronos antes de imprimir (garante ZERO páginas vazias!)
+async function ensureAllRenderedAndPrint() {
+  const overlay = document.getElementById("progressOverlay");
+  const fill = document.getElementById("progFill");
+  const desc = document.getElementById("progDesc");
+  const pending = Array.from(document.querySelectorAll(".placeholder-sheet"));
+
+  if (pending.length === 0) {
+    window.print();
+    return;
+  }
+
+  overlay.classList.add("active");
+  fill.style.width = "0%";
+  const total = pending.length;
+  const solChunks = window.__solChunks || [];
+
+  for (let i = 0; i < total; i++) {
+    const sh = pending[i];
+    if (sh.dataset.rendered === "1") continue;
+    sh.classList.remove("placeholder-sheet");
+    if (sh.dataset.idx !== undefined) {
+      buildPuzzleContent(sh, getPuzzle(currentSpecs[Number(sh.dataset.idx)]), Number(sh.dataset.pnum));
+    } else if (sh.dataset.solIdx !== undefined) {
+      const built = buildSolutionGroupSheet(solChunks[Number(sh.dataset.solIdx)], Number(sh.dataset.pnum));
+      sh.replaceWith(built);
+    }
+    if (i % 4 === 0 || i === total - 1) {
+      const pct = Math.round(((i + 1) / total) * 100);
+      fill.style.width = pct + "%";
+      desc.textContent = `Montando página ${i + 1} de ${total} (${pct}%)...`;
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+
+  overlay.classList.remove("active");
+  setTimeout(() => window.print(), 80);
+}
+
+// ================= EVENTOS =================
+populateThemeFilter();
+document.getElementById("btnApply").addEventListener("click", renderBook);
+document.getElementById("btnPrint").addEventListener("click", ensureAllRenderedAndPrint);
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (confirm("Limpar todas as palavras marcadas digitalmente?")) {
+    foundState = {};
+    saveFound();
+    renderBook();
+  }
+});
+["filterLevel", "filterTheme", "orderMode", "chkCover", "chkSolutionsBook", "chkBackCover"].forEach(id => {
+  document.getElementById(id).addEventListener("change", renderBook);
+});
+document.getElementById("chkHighlightSol").addEventListener("change", e => {
+  document.body.classList.toggle("show-solutions", e.target.checked);
+});
+document.getElementById("chkSpread").addEventListener("change", e => {
+  document.body.classList.toggle("spread-mode", e.target.checked);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".lg-cell.selected-start").forEach(el => el.classList.remove("selected-start"));
+  }
+});
+
+// Fallback caso o usuário use Ctrl+P diretamente em vez do botão
+window.addEventListener("beforeprint", () => {
+  const pending = document.querySelectorAll(".placeholder-sheet");
+  const solChunks = window.__solChunks || [];
+  pending.forEach(sh => {
+    if (sh.dataset.rendered === "1") return;
+    sh.classList.remove("placeholder-sheet");
+    if (sh.dataset.idx !== undefined) {
+      buildPuzzleContent(sh, getPuzzle(currentSpecs[Number(sh.dataset.idx)]), Number(sh.dataset.pnum));
+    } else if (sh.dataset.solIdx !== undefined) {
+      const built = buildSolutionGroupSheet(solChunks[Number(sh.dataset.solIdx)], Number(sh.dataset.pnum));
+      sh.replaceWith(built);
+    }
+  });
+});
+
+// Render inicial instantâneo!
+renderBook();
+</script>
+</body>
+</html>
